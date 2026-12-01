@@ -1,0 +1,749 @@
+\documentclass[a4paper,11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{research-paper}
+\linespread{0.975}
+\hypersetup{pdftitle={When Does Requiring One More Success Change Earlier Records?},
+  pdfauthor={Erno Pirinen},
+  pdfsubject={Probability and measurement-selection criteria for spherical quadratic forms},
+  bookmarksopen=true,bookmarksopenlevel=1}
+\allowdisplaybreaks[1]
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}
+
+\newcommand{\F}{\mathbb F}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\ran}{\operatorname{ran}}
+\newcommand{\Law}{\mathcal{L}}
+\newcommand{\Prb}{\mathbb{P}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\calA}{\mathcal{A}}
+\newcommand{\calR}{\mathcal{R}}
+\newcommand{\id}{I}
+\newcommand{\ind}{\mathbf{1}}
+
+\begin{document}
+\ResearchTitle{When Does Requiring One More Success\\Change Earlier Records?}{An independence criterion for spherical quadratic forms}{Erno Pirinen}{1 December 2026}
+
+\begin{abstract}
+Requiring one more successful trial can change the distribution of labels already recorded when the trials share a preparation. For positive semidefinite quadratic effects on a real or complex Haar direction, we characterize when a label share is independent of total success. This occurs exactly when the label effect is proportional to the total effect or the total is flat on its positive support. We use this result to characterize consistency at all lengths and prove that a finite consecutive test exists in every fixed dimension. In both fields the sharp horizons proved analytically here are $H(2)=3$, $H(3)=4$, and $H(4)=6$. A separate computer-assisted companion proves $H(5)=7$. A family of delayed discrepancies gives $H(L)\ge 2\lfloor L/4\rfloor+3$ for $L\ge4$, so the horizons are unbounded across dimensions.
+\end{abstract}
+\section{Selection on a shared preparation}\label{sec:intro}
+Suppose a laboratory draws a hidden preparation once per block. On each trial it returns a label $g$ with probability $Sp_g$, or fails with probability $1-S$. Here $S\in[0,1]$, $\Prb(S>0)>0$, and $p$ is a probability vector on a finite alphabet $\calA$. Trials in a block are independent conditional on $(S,p)$. Among blocks with $n$ successes in $n$ scheduled trials the word law is
+\begin{equation}
+ Q_n(x)=\frac{\E[S^n\prod_{j=1}^n p_{x_j}]}{\E[S^n]}.
+ \label{eq:Qn_def}
+\end{equation}
+For $m>n$, let $Q_{m\downarrow n}$ be the first-$n$ marginal of $Q_m$. The two cohorts in $Q_{n+1\downarrow n}$ and $Q_n$ supply the same number of labels but require different numbers of successes. We call the family \emph{consistent} if $Q_{n+1\downarrow n}=Q_n$ at every $n\ge1$. Agreement \emph{through $h$ successes} means that this equality holds for all $1\le n<h$.
+
+Our question arose from finite models of records in closed universes~\cite{akers}. Their interpretation depends on which degrees of freedom an observer can read and on how repeated preparations are supplied. An ordinary instrument using a shared preparation realizes the sampling rule above. Our results apply to any implementation that supplies the shared uniform preparation and the conditional trial and selection laws above.
+
+For a uniform unit vector $u$ in $\F^L$, $\F=\mathbb R$ or $\mathbb C$, let $A_g$ be positive semidefinite self-adjoint effects with $0\ne M=\sum_g A_g\preceq I$. Define
+\begin{equation}
+ W_g=u^*A_gu,\qquad S=u^*Mu,\qquad p_g=W_g/S .
+ \label{eq:spherical_model}
+\end{equation}
+Here $S>0$ almost surely. Zero effects may be dropped. For mutually orthogonal supports ($A_gA_h=0$ for $g\ne h$), the all-length case has a classical gamma characterization after restoring a Gaussian radius~\cite{lukacs,mosimann62}. Regression versions of Lukacs's theorem study conditions on conditional moments for general independent positive variables~\cite{bobecka}. Spherical quadratic-form distributions and moments of Gaussian ratios are established subjects~\cite{hillier,dunkl,bao,magnus}. Forchini computes the marginal distribution of a ratio of Gaussian quadratic forms~\cite{forchini}.
+Heijmans studies when the expectation of a ratio equals the ratio of expectations~\cite{heijmans}. Conniffe and Spencer review how independence of a ratio from its denominator enables its moments to be evaluated as ratios of moments~\cite{conniffespencer}.
+
+Classical independence of Gaussian direction and radius gives the flat-total implication. Provost, Sanjel and Sheng give a modern statement for a projection denominator~\cite[Appendix~1, Theorem~1, p.~430]{provost}. Theorem~\ref{thm:overlap} characterizes independence for overlapping effects and links the Gaussian quotient to the spherical selection law. We then ask how many consecutive comparisons certify consistency at every length. We make no claim to historical priority for the general converse, including its equivalent angular Gaussian formulation.
+
+
+\begin{lemma}[Selection at all lengths]\label{lem:general}
+The laws in \eqref{eq:Qn_def} are consistent exactly when $p$ and $S$ are independent under the distribution conditional on $S>0$.
+\end{lemma}
+\begin{proof}
+If independence holds, the weight $S^n$ cancels from each word probability on $S>0$, giving a common mixture of product laws. Conversely, fix a word $x$ of length $k$, write $f(p)=\prod_{j=1}^k p_{x_j}$, and set $c=Q_k(x)$. Iterated deletion gives $\E[S^{k+r}(f-c)]=0$ for every $r\ge0$. The finite signed measure $B\mapsto\E[\ind_{\{S\in B\}}S^k(f-c)]$ has all moments zero on $[0,1]$, so polynomial approximation makes it zero. On $\{S\ge\epsilon\}$ we may divide by $S^k$; dominated convergence as $\epsilon\downarrow0$ gives $\E[f\mid S]=c$ on $S>0$. This holds for every word. Polynomials in $p$ determine measures on the compact simplex, giving independence there. The law at $S=0$ is invisible to every selected cohort.
+\end{proof}
+\section{When a share is independent of total success}
+
+
+\begin{theorem}[Spherical quotient independence classification]\label{thm:overlap}
+Let $A,M$ be real symmetric $L\times L$ matrices satisfying $0\preceq A\preceq M\preceq\id_L$ with $M\ne 0$. Let $X\sim\mathcal{N}(0,\id_L)$ and $u=X/\|X\|$, uniform on $S^{L-1}$. Set
+\[
+  S := u^\top M u,\qquad Z := X^\top M X,\qquad p := \frac{u^\top A u}{u^\top M u} = \frac{X^\top A X}{X^\top M X} \quad (S>0).
+\]
+Then the following are equivalent:
+\begin{enumerate}
+  \item $p$ is independent of $S$.
+  \item $p$ is independent of $Z$.
+  \item Either $A=cM$ for some $c\in[0,1]$, or $M=\lambda P_{V_+}$ for some $\lambda\in(0,1]$, where $P_{V_+}$ is the orthogonal projection onto $V_+:=\ran M$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For necessity we work on the positive support of $M$. Independence then forces the quotient to have the same law on that support and on a smaller extreme eigenspace. The tail exponents at the two ends of the quotient distribution make these equal laws incompatible with a nonflat total and a nonconstant share.
+
+\emph{Step 1: Sufficiency.} If $A=cM$, then $p\equiv c$ almost surely and is trivially independent of both $S$ and $Z$. If $M=\lambda P_{V_+}$, the classical separation of direction and radius gives both independences. For $Z$, see the projection-denominator statement of Provost, Sanjel and Sheng~\cite[Appendix~1, Theorem~1, p.~430]{provost}. Decomposing $X=X_++X_0$ on $V_+\oplus\ker M$ shows that $p=v^\top A v/\lambda$ depends only on $v:=X_+/\|X_+\|$, whereas $Z=\lambda\|X_+\|^2$ and $S=\lambda\|X_+\|^2/(\|X_+\|^2+\|X_0\|^2)$ depend only on $(\|X_+\|^2,\|X_0\|^2)$, which is independent of $v$. Thus $(3)\Rightarrow(1)$ and $(3)\Rightarrow(2)$.
+
+\emph{Step 2: Reduction to the active subspace.} Since $0\preceq A\preceq M$, we have $\ker M\subseteq\ker A$. Let $N:=\rank(M)\ge 1$. Write $u=\sqrt{J}\,v+\sqrt{1-J}\,w$, where $J:=\|P_{V_+}u\|^2$, $v:=P_{V_+}u/\|P_{V_+}u\|\sim\mathrm{Unif}(S(V_+))$ is independent of $J$, and $w$ is a unit direction in $\ker M$ when $N<L$ (omit the second term when $N=L$). Let $S_*:=v^\top M v$. Then $S=J S_*$, $Z=R J S_*$ with $R=\|X\|^2$ independent of $(J,v)$, and $p=(v^\top A v)/(v^\top M v)$ depends only on $v$.
+
+Suppose $(1)$ or $(2)$ holds. For any bounded Borel $f:[0,1]\to\mathbb{R}$ and every integer $n\ge 0$, independence of $p$ from $S$ gives $\E[J^n]\,\E[S_*^n f(p)]=\E[S^n f(p)]=\E[S^n]\E[f(p)]=\E[J^n]\,\E[S_*^n]\E[f(p)]$; independence from $Z$ gives the same identity with $\E[R^n J^n]>0$ in place of $\E[J^n]>0$. Canceling the positive radial moment gives $\E[S_*^n f(p)]=\E[S_*^n]\E[f(p)]$ for all $n\ge 0$. Because $S_*$ is supported on the compact interval $[\lambda_{\min},\lambda_{\max}]\subset(0,1]$ (the extreme eigenvalues of $M|_{V_+}$), Weierstrass polynomial approximation implies $\E[\varphi(S_*)f(p)]=\E[\varphi(S_*)]\E[f(p)]$ for all $\varphi\in C([\lambda_{\min},\lambda_{\max}])$ and bounded Borel $f$, hence $p\perp S_*$. Moment determinacy is used only on the compact support of $S_*$, never on unbounded $Z$.
+
+\emph{Step 3: Extreme-eigenspace concentration.} Suppose for contradiction that $p\perp S_*$ while $(3)$ fails. Then $N\ge 2$, $\lambda_{\min}<\lambda_{\max}$, and $A$ is not a scalar multiple of $M$. Let $E_{\min}:=\ker(M|_{V_+}-\lambda_{\min}\id_{V_+})$ and $E_{\max}:=\ker(M|_{V_+}-\lambda_{\max}\id_{V_+})$. Because $E_{\min}\perp E_{\max}$ in $V_+$, $\dim E_{\min}+\dim E_{\max}\le N$. Let $E\in\{E_{\min},E_{\max}\}$ be an extreme eigenspace of smaller dimension, with eigenvalue $\lambda_*\in\{\lambda_{\min},\lambda_{\max}\}$ and dimension
+\[
+  d := \dim E \le \frac{N}{2}.
+\]
+Decompose $v=\sqrt{\tau}\,\xi+\sqrt{1-\tau}\,\eta$, where $\tau:=\|P_E v\|^2$, $\xi:=P_E v/\|P_E v\|\sim\mathrm{Unif}(S(E))$ is independent of $(\tau,\eta)$, and $\eta\in S(E^\perp\cap V_+)$. Because $E$ is an eigenspace of $M$, $S_*(v)=\lambda_*\tau+(1-\tau)\,\eta^\top M\eta$ is independent of $\xi$. Let $\gamma>0$ be the spectral gap between $\lambda_*$ and all other eigenvalues of $M|_{V_+}$. Since $M-\lambda_*\id_{V_+}$ is definite on $E^\perp\cap V_+$, $|S_*(v)-\lambda_*|=(1-\tau)|\eta^\top(M-\lambda_*\id_{V_+})\eta|\ge\gamma(1-\tau)$. For every $\varepsilon>0$, the event $U_\varepsilon:=\{v\in S(V_+):|S_*(v)-\lambda_*|<\varepsilon\}$ contains $\{1-\tau<\varepsilon/\lambda_{\max}\}$ and hence has $\Prb(U_\varepsilon)>0$. Since $U_\varepsilon$ depends only on $(\tau,\eta)$, conditional on $U_\varepsilon$ the direction $\xi$ remains exactly $\mathrm{Unif}(S(E))$. On $U_\varepsilon$, $1-\tau<\varepsilon/\gamma$, so
+\[
+  \|v-\xi\|^2 = 2(1-\sqrt{\tau}) \le 2(1-\tau) < \frac{2\varepsilon}{\gamma}.
+\]
+By uniform continuity of $p$ on the compact sphere $S(V_+)$, $\sup_{v\in U_\varepsilon}|p(v)-p(\xi)|\to 0$ as $\varepsilon\downarrow 0$. Thus $\Law(p(v)\mid U_\varepsilon)$ converges weakly to $\Law(p(\xi))$ as $\varepsilon\downarrow 0$. On the other hand, $p\perp S_*$ implies $\Law(p(v)\mid U_\varepsilon)=\Law(p(v))$ for every $\varepsilon>0$. Therefore,
+\begin{equation}
+  \Law\bigl(p(v)\bigr) = \Law\bigl(p(\xi)\bigr),
+  \qquad v\sim\mathrm{Unif}(S(V_+)),\quad \xi\sim\mathrm{Unif}(S(E)).
+  \label{eq:law_eq}
+\end{equation}
+
+\emph{Step 4: Endpoint Beta tail exponents and rank contradiction.} Set $a:=\min_{v\in S(V_+)}p(v)$ and $b:=\max_{v\in S(V_+)}p(v)$. Because $A$ is symmetric and not a scalar multiple of $M$ on $V_+$, $a<b$. By continuity of $p$ and full support of $\mathrm{Unif}(S(V_+))$, $a$ and $b$ are the essential infimum and supremum of $\Law(p(v))$. By~\eqref{eq:law_eq}, they are also the minimum and maximum of $p|_{S(E)}$ (immediately forcing $d\ge 2$).
+
+Define the positive semidefinite operators on $V_+$ and their compressions to $E$:
+\[
+  H_- := A|_{V_+}-a M|_{V_+}\succeq 0,\qquad
+  H_+ := b M|_{V_+}-A|_{V_+}\succeq 0,\qquad
+  H_\pm^E := P_E H_\pm P_E|_E \succeq 0.
+\]
+Put $r_\pm:=\rank(H_\pm)$ and $r_\pm^E:=\rank(H_\pm^E)$. Because both endpoints $a,b$ are attained on $S(V_+)$ and on $S(E)$ while $a<b$, all four operators are nonzero and have nontrivial kernels:
+\[
+  1\le r_\pm \le N-1,\qquad 1\le r_\pm^E \le d-1.
+\]
+Let $\sigma_->0$ and $\Sigma_->0$ be the smallest and largest positive eigenvalues of $H_-$, and let $Q_-$ be the orthogonal projection onto $\ran(H_-)$. Then $p(v)-a=(v^\top H_- v)/(v^\top M v)$ satisfies
+\[
+  \frac{\sigma_-}{\lambda_{\max}}\,\|Q_- v\|^2
+  \le p(v)-a
+  \le \frac{\Sigma_-}{\lambda_{\min}}\,\|Q_- v\|^2
+  \qquad \text{for all } v\in S(V_+).
+\]
+For $v\sim\mathrm{Unif}(S(V_+))$, $\|Q_- v\|^2\sim\mathrm{Beta}(r_-/2,(N-r_-)/2)$, with both shape parameters strictly positive. Because $(1-x)^{(N-r_-)/2-1}$ is bounded above and below by positive constants on $[0,1/2]$, there exist constants $0<C_1\le C_2<\infty$ such that for all sufficiently small $\delta>0$,
+\[
+  C_1\,\delta^{r_-/2}
+  \le \Prb\bigl(p(v)-a\le\delta\bigr)
+  \le C_2\,\delta^{r_-/2},
+\]
+and hence $\lim_{\delta\downarrow 0}\log\Prb(p(v)-a\le\delta)/\log\delta = r_-/2$. Applying the identical argument on $S(E)$ (where $v^\top M v\equiv\lambda_*$ and $H_-^E$ has rank $r_-^E\in\{1,\dots,d-1\}$) yields $\lim_{\delta\downarrow 0}\log\Prb(p(\xi)-a\le\delta)/\log\delta = r_-^E/2$. Equality of the one-dimensional distributions~\eqref{eq:law_eq} forces equality of these endpoint exponents even though $S(V_+)$ and $S(E)$ have different dimensions, because the tail exponent is an intrinsic property of the law of $p$, not of the ambient sphere. Thus $r_-=r_-^E$, and the same argument applied to $b-p=(v^\top H_+ v)/(v^\top M v)$ gives $r_+=r_+^E$.
+
+Finally, $H_-+H_+=(b-a)M|_{V_+}\succ 0$ has rank $N$. Subadditivity of rank yields
+\[
+  N = \rank(H_-+H_+) \le r_- + r_+ = r_-^E + r_+^E \le (d-1)+(d-1) = 2d-2 \le N-2,
+\]
+a contradiction. Thus $(3)$ holds.
+\end{proof}
+
+\begin{corollary}[Multi-class overlapping deletion consistency]\label{cor:multiclass}
+For nonzero real symmetric matrices $A_1,\dots,A_m\succeq 0$ with $M=\sum_{g=1}^m A_g\preceq\id_L$, the retained laws~\eqref{eq:Qn_def} satisfy $Q_{n+1\downarrow n}=Q_n$ for all $n\ge 1$ if and only if either $M=\lambda P_{\ran M}$ for some $\lambda\in(0,1]$ or $A_g=c_g M$ for every $g\in\calA$ (with $c_g>0$, $\sum_g c_g=1$).
+\end{corollary}
+
+\begin{proof}
+By Lemma~\ref{lem:general}, all-horizon consistency is equivalent to $p=(p_1,\dots,p_m)\perp S$. If $p\perp S$, then each coordinate $p_g\perp S$; applying Theorem~\ref{thm:overlap} to every pair $(A_g,M)$ shows that unless $M=\lambda P_{\ran M}$, every $A_g$ is proportional to $M$. Sufficiency follows directly from Step 1 of Theorem~\ref{thm:overlap}.
+\end{proof}
+
+\section{When three successes suffice}\label{sec:disjoint}
+
+\begin{theorem}[Three-to-two disjoint spectral test]\label{thm:disjoint}
+Let $u\sim\mathrm{Unif}(S^{L-1})$ in $\mathbb{R}^L$, and let $A_1,\dots,A_m\succeq 0$ ($m\ge 2$) be nonzero real symmetric matrices satisfying $A_g A_h=0$ for $g\ne h$ and $M=\sum_{g=1}^m A_g\preceq\id_L$. Define $Q_n$ by~\eqref{eq:Qn_def} and~\eqref{eq:spherical_model}. The following are equivalent:
+\begin{enumerate}
+  \item $Q_{3\downarrow 2}=Q_2$.
+  \item Every positive eigenvalue of every $A_g$ ($g=1,\dots,m$) equals one common constant $c\in(0,1]$.
+  \item $Q_{n+1\downarrow n}=Q_n$ for every integer $n\ge 1$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Taking $n=2$ proves $(3)\Rightarrow(1)$. For $(2)\Rightarrow(3)$, if every positive eigenvalue across all $A_g$ equals $c$, then $M=c P_{V_+}$ where $P_{V_+}$ is the orthogonal projection onto $V_+:=\ran M$. Let $X\sim\mathcal{N}(0,\id_L)$ so that $u=X/\|X\|\sim\mathrm{Unif}(S^{L-1})$ is independent of $R:=\|X\|^2$. Decomposing $X=X_++X_0$ on $V_+\oplus\ker M$ yields independent Gaussians $X_+,X_0$, and $v:=X_+/\|X_+\|$ is independent of $(\|X_+\|^2,\|X_0\|^2)$. Then $p_g(u)=v^\top A_g v/c$ depends only on $v$, while $S(u)=c\|X_+\|^2/(\|X_+\|^2+\|X_0\|^2)$ depends only on $(\|X_+\|^2,\|X_0\|^2)$. Thus $p\perp S$, and Lemma~\ref{lem:general} yields $(3)$.
+
+For $(1)\Rightarrow(2)$, restore the independent squared radius $R=\|X\|^2\sim\chi_L^2$ so that $X=\sqrt{R}\,u\sim\mathcal{N}(0,\id_L)$, $Y_g:=X^\top A_g X=R W_g$, and $Z:=\sum_{g=1}^m Y_g=RS$. For every word $(g_1,\dots,g_n)\in\calA^n$, independence of $R$ and $u$ cancels $\E[R^n]>0$:
+\[
+  Q_n(g_1,\dots,g_n)
+  = \frac{\E\!\left[\prod_{i=1}^n W_{g_i}\right]}{\E[S^n]}
+  = \frac{\E\!\left[\prod_{i=1}^n Y_{g_i}\right]}{\E[Z^n]}.
+\]
+Because the subspaces $\ran A_g$ are pairwise orthogonal, orthogonal diagonalization writes $Y_g=\sum_j \lambda_{gj} G_{gj}^2$, where $\lambda_{gj}>0$ are the positive eigenvalues of $A_g$ and the $G_{gj}\sim\mathcal{N}(0,1)$ are mutually independent. Hence $Y_1,\dots,Y_m$ are mutually independent. For each $g\in\calA$, set
+\[
+  \mu_g:=\Tr(A_g)=\sum_j \lambda_{gj}>0,\qquad
+  b_g:=\Tr(A_g^2)=\sum_j \lambda_{gj}^2,\qquad
+  d_g:=\Tr(A_g^3)=\sum_j \lambda_{gj}^3,\qquad
+  c_g:=\frac{b_g}{\mu_g},
+\]
+and let $t:=\sum_{g=1}^m\mu_g=\Tr(M)$. The first three cumulants of $Y_g$ are $\mu_g$, $v_g:=2b_g=2\mu_g c_g$, and $\kappa_g:=8d_g$~\cite{lancaster}, giving $\E[Y_g^2]=\mu_g^2+v_g$ and $\E[Y_g^3]=\mu_g(\mu_g^2+v_g)+2\mu_g v_g+\kappa_g$.
+
+Assume $Q_{3\downarrow 2}=Q_2$. Since every $Y_g>0$ almost surely, every pair $(g,h)\in\calA^2$ satisfies $\E[Y_g Y_h]>0$ and
+\begin{equation}
+  \frac{\E[Y_g Y_h Z]}{\E[Y_g Y_h]} = \frac{\E[Z^3]}{\E[Z^2]}
+  \qquad \text{for all } g,h\in\calA.
+  \label{eq:gauss_ratio_eq}
+\end{equation}
+For $g\ne h$, mutual independence of $Y_1,\dots,Y_m$ gives
+\begin{equation}
+  \frac{\E[Y_g Y_h Z]}{\E[Y_g Y_h]}
+  = \frac{\E[Y_g^2]\mu_h + \mu_g\E[Y_h^2] + \mu_g\mu_h(t-\mu_g-\mu_h)}{\mu_g\mu_h}
+  = t + 2(c_g+c_h).
+  \label{eq:offdiag_ratio}
+\end{equation}
+For $g=h$, independence of $Y_g$ from $Z-Y_g$ gives
+\begin{equation}
+  \frac{\E[Y_g^2 Z]}{\E[Y_g^2]}
+  = t + \frac{2\mu_g v_g + \kappa_g}{\mu_g^2+v_g}
+  = t + 4c_g + \frac{8(\mu_g d_g - b_g^2)}{\mu_g(\mu_g^2+2b_g)}.
+  \label{eq:diag_ratio}
+\end{equation}
+By the Cauchy--Schwarz inequality applied to $\lambda_{gj}^{1/2}$ and $\lambda_{gj}^{3/2}$,
+\begin{equation}
+  \mu_g d_g - b_g^2
+  = \left(\sum_j \lambda_{gj}\right)\!\left(\sum_j \lambda_{gj}^3\right)
+    - \left(\sum_j \lambda_{gj}^2\right)^2
+  = \mu_g \sum_j \lambda_{gj}(\lambda_{gj}-c_g)^2 \ge 0,
+  \label{eq:cs_eigen}
+\end{equation}
+with equality iff every positive eigenvalue $\lambda_{gj}$ of $A_g$ equals $c_g$. Hence $\E[Y_g^2 Z]/\E[Y_g^2]\ge t+4c_g$.
+
+Choose a class $g^*\in\calA$ maximizing $c_g$. Since $m\ge 2$, choose $h\in\calA\setminus\{g^*\}$. Combining~\eqref{eq:gauss_ratio_eq}--\eqref{eq:diag_ratio} yields
+\[
+  t + 4c_{g^*}
+  \le \frac{\E[Y_{g^*}^2 Z]}{\E[Y_{g^*}^2]}
+  = \frac{\E[Y_{g^*} Y_h Z]}{\E[Y_{g^*} Y_h]}
+  = t + 2(c_{g^*}+c_h)
+  \le t + 4c_{g^*}.
+\]
+Thus $c_h=c_{g^*}=:c$ for every $h\in\calA$. Applying~\eqref{eq:gauss_ratio_eq} and~\eqref{eq:diag_ratio} to every $g\in\calA$ now gives $\mu_g d_g - b_g^2=0$, so by~\eqref{eq:cs_eigen} every positive eigenvalue of every $A_g$ equals $c$.
+\end{proof}
+
+\paragraph{Complex amplitudes.}
+The quotient classification, its consistency corollary and the disjoint spectral test also hold for complex Hermitian effects. Write $z=x+iy$ and $\tilde x=(x,y)^\top$. Normalizing $2L$ independent real Gaussians makes $\tilde x$ uniform on the real unit sphere in dimension $2L$ when $z$ is uniform on the complex unit sphere. For every Hermitian $A$,
+\[
+ R(A)=\begin{pmatrix}\operatorname{Re} A&-\operatorname{Im} A\\\operatorname{Im} A&\operatorname{Re} A\end{pmatrix},
+ \qquad z^*Az=\tilde x^\top R(A)\tilde x .
+\]
+Realification preserves products, positivity, real multiples and projections, and doubles every eigenvalue multiplicity. Applying the real results to the complete family of realified matrices proves both directions over $\mathbb C$. In the quotient theorem, the scale of the Gaussian denominator does not affect independence. The sharp finite horizons below are proved in their stated dimensions over each field.
+
+\subsection{A two-level system with arbitrary effects}
+\begin{proposition}\label{prop:qubit}
+For any finite family of positive effects with nonzero total on a real or complex two-level system, $Q_{3\downarrow2}=Q_2$ suffices for all-length consistency even when the effects do not commute. Comparing one label across one and two successes is insufficient.
+\end{proposition}
+\begin{proof}
+In an eigenbasis of $M$, write $S=m+dz$, $0\le d\le m$, $m>0$. For real vectors, the double-angle coordinates are uniform on the circle. For a complex pure qubit the Bloch coordinates are uniform on the unit sphere in $\mathbb R^3$. Write $q=2$ or $3$ respectively. Both directions have second moments $\delta_{ij}/q$ and zero odd moments. For any one label, choose the transverse axis $x$ so $W=tS+bz+cx$. The case $d=0$ has constant survival. Otherwise write $D_2=\E S^2=m^2+d^2/q$ and $D_3=\E S^3=m^3+3md^2/q$.
+The one-mark difference between the three- and two-success cohorts is
+\[
+ \frac{\E[WS^2]}{D_3}-\frac{\E[WS]}{D_2}
+ =\frac{bdm(m^2-d^2/q)}{qD_2D_3}.
+\]
+Equality of two-mark distributions makes this zero. The coefficient of $b$ is positive, so $b=0$. The difference for two copies of that label then satisfies
+\[
+ \frac{\E[W^2]}{D_2}-\frac{\E[W^2S]}{D_3}
+ =\frac{2c^2d^2}{q^2(m^2+d^2/q)(m^2+3d^2/q)}.
+\]
+Thus $c=0$ as well. Applying this to every class gives proportionality to $M$.
+
+For sharpness let $M=\diag(1,1/2)$, $A=M/2+\sigma_x/8$, where $\sigma_x$ exchanges the two basis vectors, and take the second effect to be $M-A$. Both effects have determinant $7/64$ and positive diagonal entries. Their one-mark laws agree at one and two successes. For the label of $A$, the double-label probability drops from $5/19$ to $11/42$ on the real circle and from $29/112$ to $31/120$ on the complex Bloch sphere.
+\end{proof}
+
+
+\section{How late can a discrepancy appear?}
+In dimension three let $M_0=\diag(3,2,1)$ and
+\[
+ D=\tfrac12\begin{pmatrix}0&k&1\\k&0&0\\1&0&0\end{pmatrix},
+ \qquad A_\pm=(M_0\pm D)/6,
+ \qquad k=\sqrt7\ (\mathbb R),\quad k=2\ (\mathbb C).
+\]
+The effects are positive by the Schur complement $3-k^2/8-1/4>0$, and their total is $M_0/3\preceq I$. For an isotropic Gaussian vector $X$ in the chosen field put $s=X^*M_0X$ and $v=X^*DX$. The sign change $X_1\mapsto-X_1$ fixes $s$ and reverses $v$, so single labels are fair. The ordered unlike-pair probability at horizon $h\ge2$ is
+\[
+ \tfrac14\left(1-\E[v^2s^{h-2}]/\E[s^h]\right).
+\]
+The ratios $\E[v^2s^{h-2}]/\E[s^h]$ for $h=2,3,4$ are $(1/8,1/8,109/888)$ over $\mathbb R$ and $(1/20,1/20,179/3612)$ over $\mathbb C$. Thus every deletion through three successes agrees. At four the ordered unlike-pair probability increases by $1/1776$ and $1/9030$, respectively. Proposition~\ref{prop:qubit} shows why dimension three is needed.
+
+\subsection{A first discrepancy at the fifth success}
+Let $M'=\diag(1,1,2,2)$, $a=3/25$, and take
+\[
+ D=\begin{pmatrix}1&0&1&0\\0&-1&0&1\\1&0&2&0\\0&1&0&-2\end{pmatrix},
+ \qquad A_\pm=\tfrac25(M'/2\pm aD).
+\]
+The eigenvalues of $M'^{-1/2}DM'^{-1/2}$ are $\pm1\pm1/\sqrt2$. Since $2a(1+1/\sqrt2)<1$, both $A_\pm$ are strictly positive, with total $(2/5)M'\preceq I$. These two effects do not commute.
+For $u$ uniform on the real three-sphere, write $t=u_1^2+u_2^2$ and take polar angles $\theta,\phi$ of its two planar blocks. The angles and $t$ are independent, with uniform laws on their circles and on $[0,1]$, respectively. Put $m=2-t$, $D_u=u^\top Du$. The plus-label share is $p=1/2+aD_u/m$ and
+\[
+ D_u=t\cos(2\theta)+2(1-t)\cos(2\phi)+2\sqrt{t(1-t)}\cos(\theta-\phi).
+\]
+Opposite quarter turns of the two angles negate all three cosines. Their distinct Fourier modes are orthogonal, giving $\E[D_u^2\mid t]=m^2/2$. The first three conditional moments of $p$ given $S=(2/5)m$ are therefore $1/2$, $1/4+a^2/2$ and $1/8+3a^2/4$. Any prefix with at most three labels has the same distribution at every horizon containing it. In particular all adjacent comparisons through four successes agree.
+
+For an exact fourth-moment evaluation put $\rho=2t(1-t)/m^2$. Expanding the three Fourier modes and retaining their zero frequency gives
+\[
+ \E[(D_u/m)^4\mid t]=3/8+3\rho/2+3\rho^2/4 .
+\]
+Integrating $p^4 m^h$ and dividing by $\E[m^h]$ gives $14225041/193750000$ for four initial pluses at $h=4$ and $16059809/218750000$ at $h=5$. The difference is $-5589/1695312500$, about $-3.30\times10^{-6}$. This is an exact existence example. Resolving such a gap from sampled records can require many independent blocks.
+
+\subsection{A finite horizon in every fixed dimension}
+\begin{proposition}
+For each fixed $L$ and field there is a finite $H(L)$ such that equality of every adjacent deletion through $H(L)$ implies all-length consistency, uniformly over finite alphabets.
+\end{proposition}
+\begin{proof}
+For the binary pair $A,M-A$, let $V_w$ be the product of raw label weights of word $w$, of length $n$. Clearing the positive denominators gives the deletion polynomial
+\[
+ f_w(A,M)=\E[V_w S]\,\E[S^n]-\E[V_w]\,\E[S^{n+1}].
+\]
+Write $\theta$ for the independent real coordinates of $A$ and $M$, including the imaginary parts for Hermitian matrices. Each raw weight is linear in $\theta$. Termwise integration replaces monomials in the sphere coordinates by fixed real moments, so $f_w$ is homogeneous of degree $2n+1$ in $\mathbb R[\theta]$, or identically zero. By the Hilbert basis theorem the ascending chain of ideals $I_h=(f_w:1\le |w|<h)$ stabilizes at some $H$. The tests through $H$ therefore imply every binary deletion identity. For a finite family, apply this conclusion to the indicator of each class. Theorem~\ref{thm:overlap} and its complex realification then force either a flat active spectrum of $M$ or proportionality of every class effect to $M$. Both imply joint consistency.
+\end{proof}
+% research-claim: h5-exact@e2702268882e
+Write $H_{\mathbb F}(L)$ for the least such horizon, and $H(L)$ when the field is fixed or the result holds in both fields. Silent dimensions preserve $Q_n$ because the independent active fraction's $n$th moment cancels. Proposition~\ref{prop:qubit} gives $H(2)=3$.
+
+\paragraph{Sharp horizons.}
+Over both fields, the two-level calculation and Appendices~\ref{app:rank-three} and~\ref{sec:rank-four} give $H(2)=3$, $H(3)=4$ and $H(4)=6$. The \href{https://doi.org/10.5281/zenodo.24730807}{companion note} uses the upper bound $H(4)\le6$ in its computer-assisted proof that $H(5)=7$~\cite{horizon_companion}. Its reproducibility guide maps the spectral reduction, exact certificates and lower witnesses to Sections H1--H7. Appendix~\ref{app:growth} uses the all-length classification and a separate construction to prove $H(L)\ge 2\lfloor L/4\rfloor+3$ for $L\ge4$. Thus no single finite horizon works in every dimension.
+
+\section*{Scope and provenance}
+The hidden direction is drawn once per block and all trials within that block use it. A fixed uncontrolled direction, a new direction drawn independently for every trial, or preferential loss of completed books defines a different experiment. Equality of population laws also differs from a finite-sample acceptance decision. These assumptions determine what an observer can infer from the earlier labels.
+
+The pure-state assumption matters even for rotation-invariant preparations. In dimension three take the rank-two mixed state $\rho=(I-vv^*)/2$ for Haar $v$, $M=\diag(1,1,0)$, and $A=\diag(1,0,0)$. Then $\operatorname{tr}(\rho M)=(1+|v_3|^2)/2$ and $\operatorname{tr}(\rho A)=(1-|v_1|^2)/2$. Integrating the Dirichlet moments of the squared coordinates gives $Q_2(AA)=2/7$ and $Q_{3\downarrow2}(AA)=5/18$ over $\mathbb R$, and $3/11$ and $7/26$ over $\mathbb C$. Thus even this flat projection gives deletion gaps $-1/126$ and $-1/286$.
+
+For nonflat $0\prec M\preceq I$, taking $X=M^{-1/2}Z$ with isotropic Gaussian $Z$ makes $X^*MX=\|Z\|^2$ independent of $X^*AX/X^*MX$. The success probability of the normalized direction is $S=\|Z\|^2/\|X\|^2$. For $A=\lambda_{\min}(M)I$, the raw label weight is the constant $c=\lambda_{\min}(M)$, so $Q_1(A)=c/\E[S]$ and $Q_{2\downarrow1}(A)=c\E[S]/\E[S^2]$. The latter is strictly smaller because $S$ varies.
+
+Kamalov's 1958 monograph considers quadratic forms $Q_1,\ldots,Q_k$ in independent centered Gaussian coordinates of common variance. When $\sum_j Q_j=\|X\|^2$ and $\sum_j \rank(Q_j)=L$, the ratios of disjoint pairs, such as $Q_1/Q_2$ and $Q_3/Q_4$, are independent~\cite[Chapter~IV, \S2, Theorem~5, pp.~129--131]{kamalov}. E.~Lukacs's review reports the same kind of sufficient condition for Kamalov's 1953 article~\cite{kamalovreview}. Here the ratios $(Q_A/Q_M,Q_M/Q_I)$ share $Q_M$, where $Q_C=X^\top C X$. We have not examined the original article, and priority for general necessity remains unresolved. The relevant theorem pages of Mathai and Provost~\cite{mathaiprovost} and Kagan, Linnik and Rao~\cite{kaganlinnikrao} were also unavailable for comparison. We make no priority claim for the overlapping-form converse.
+
+\paragraph{Angular Gaussian formulation.}
+On $V_+=\ran M$, put $M_+=M|_{V_+}$, $A_+=A|_{V_+}$ and
+$Y=M_+^{1/2}X_+$, where $X_+$ is standard normal on $V_+$.
+Then $Y$ has covariance $M_+$ on that space. With
+$B=M_+^{-1/2}A_+M_+^{-1/2}$ we have
+$p=Y^\top B Y/\|Y\|^2$ and $Z=\|Y\|^2$.
+The theorem therefore says that this angular statistic is independent
+of the squared radius exactly when $B$ is scalar on $V_+$ or $M_+$
+is scalar there. For any real symmetric $B$, a nonconstant affine
+rescaling puts its spectrum in $[0,1]$ without changing independence.
+A positive rescaling of the covariance puts it below the identity and
+rescales only the squared radius.
+
+
+\subsection*{Reproducibility}
+The DOI for this edition is \href{https://doi.org/10.5281/zenodo.24730805}{\nolinkurl{10.5281/zenodo.24730805}}. The manuscript and replay files are available in the
+\href{https://github.com/eprnn/record-selection/releases/tag/v1.0.0}{v1.0.0 repository release}.
+The \emph{Record-selection companion} at \path{companion/record-selection/README.md} identifies the exact examples and symbolic checks (Sections R1--R2) and the four Lean certificates (Section R3). Lean verifies selected algebraic and rank arguments and the finite ideal-generation step. The distributional reductions, classification and sharp horizon arguments use the written proofs. The package provides rational replays for dimensions three and four in \path{rank-three/README.md} and \path{rank-four/PROOF.md}. The checks in \path{growth/check.py} illustrate the all-order construction at finitely many orders.
+\appendix
+\section{The sharp horizon in dimension three}
+\label{app:rank-three}
+
+For either \(\mathbb F=\mathbb R\) or \(\mathbb C\), let the block
+preparation be uniform on the unit sphere of \(\mathbb F^3\), with
+positive semidefinite effects \(A_g\) and \(0\ne M=\sum_g A_g\preceq I\).
+Write \(Q_n\) for the law conditioned on success of all \(n\) trials,
+with the same direction \(u\) throughout the block:
+\[
+ Q_n(g_1,\ldots,g_n)=
+ \frac{\mathbb E_u[\prod_{j=1}^n (u^*A_{g_j}u)]}
+      {\mathbb E_u[(u^*Mu)^n]}.
+\]
+Let \(Q_{n\downarrow k}\) be its first-\(k\) marginal. The three conditions \(Q_{2\downarrow1}=Q_1\),
+\(Q_{3\downarrow2}=Q_2\), and \(Q_{4\downarrow2}=Q_2\) suffice for
+consistency at every length. The usual adjacent comparisons through
+length four imply them. The examples below show
+\(H_{\mathbb R}(3)=H_{\mathbb C}(3)=4\).
+
+\paragraph{Reduction and centering.}
+It is enough to consider each label as a binary mark with effects
+\(A\) and \(M-A\). All effects are supported on the range of \(M\)
+by positivity. The squared projection of the uniform vector onto this
+range is independent of its direction. Its \(n\)-th moment cancels
+from the numerator and denominator of each length-\(n\) probability ratio, so we may
+work on the active space. If \(M\) is flat on that space, selection
+does not change the direction law and all deletions agree.
+
+On a nonflat active space, replace the sphere direction by a standard
+isotropic Gaussian \(X\) with \(\mathbb E|X_i|^2=1\). Its independent
+radius cancels from the homogeneous probability ratios. With
+\(S=X^*MX\) and \(Z_j=\mathbb E[S^j]\), define
+\[
+ t=\frac{\operatorname{tr}A}{\operatorname{tr}M},\qquad
+ B=A-tM,\qquad T=X^*BX.
+\]
+In an eigenbasis of \(M\), the weights \(Y_i=|X_i|^2\) are independent
+gamma variables of shape \(1/\alpha\) and scale \(\alpha\), where
+\(\alpha=2\) over \(\mathbb R\) and \(\alpha=1\) over \(\mathbb C\).
+Put \(p_j=\sum_i\lambda_i^j\) for the active eigenvalues.
+The one-mark equalities at lengths one, two and three give
+\(\mathbb E[T]=\mathbb E[TS]=\mathbb E[TS^2]=0\).
+Terms of \(T\) off the diagonal average to zero against powers of \(S\).
+Weighting the gamma law by \(Y_i\) raises its shape by one. The new
+mean of \(S\) is \(p_1+\alpha\lambda_i\) and its variance is
+\(\alpha p_2+\alpha^2\lambda_i^2\). The three equalities thus give
+\[
+ \sum_i B_{ii}=\sum_i B_{ii}\lambda_i
+   =\sum_i B_{ii}\lambda_i^2=0.
+\]
+With distinct active eigenvalues these imply zero diagonal by the
+Vandermonde equations. In the nonflat three-dimensional case with a
+double eigenvalue, the singleton diagonal entry is zero and the
+two-dimensional block is traceless. Diagonalizing that block and
+applying a \(45^\circ\) rotation gives zero diagonal without changing
+\(M\). This works over both fields.
+
+Set \(b_j=\mathbb E[T^2S^j]\). In the zero-diagonal basis,
+\(\mathbb E[TS^j]=0\) for all \(j\). The repeated-mark probability is
+\[
+ Q_{n\downarrow2}(+,+)=t^2+\frac{b_{n-2}}{Z_n}.
+\]
+Sign invariance over \(\mathbb R\) and phase invariance over \(\mathbb C\)
+give
+\[
+ b_j=2\alpha\sum_{i<k}|B_{ik}|^2\mathbb E[Y_iY_kS^j].
+\]
+In particular, \(b_0>0\) if \(B\ne0\).
+
+\paragraph{Two-dimensional support.}
+For two distinct active eigenvalues, the only pair has
+\(\mathbb E[Y_1Y_2S]=(1+\alpha)p_1\).
+The gamma moments give
+\[
+ Z_3-(1+\alpha)p_1Z_2
+   =\alpha(1+\alpha)p_1(\lambda_1-\lambda_2)^2>0.
+\]
+If \(b_0>0\), then \(b_1/b_0=(1+\alpha)p_1<Z_3/Z_2\), contradicting
+\(Q_{3\downarrow2}=Q_2\). A one-dimensional active total is flat.
+
+\paragraph{Three active coordinates.}
+For a pair \(i<k\), let \(\ell\) be the remaining index. Weighting by
+\(Y_iY_k\) raises two gamma shapes by one. Under that probability law
+the mean and variance of \(S\) are
+\[
+ m_1=(1+\alpha)p_1-\alpha\lambda_\ell,\qquad
+ \sigma^2=\alpha(1+\alpha)p_2-\alpha^2\lambda_\ell^2 .
+\]
+The terms in \(\lambda_\ell^2\) cancel in \(m_1^2+\sigma^2\).
+Writing \(L=(1+\alpha)p_1\) and \(C=L^2-\alpha(1+\alpha)p_2\), the
+pair's second moment is \(2Lm_1-C\). Summing over pairs gives
+\(b_2=2Lb_1-Cb_0\). The length-three pair equality sets
+\(b_1=b_0 Z_3/Z_2\), so the length-four difference is
+\[
+ Q_2(+,+)-Q_{4\downarrow2}(+,+)
+ =\frac{b_0}{Z_2 Z_4}\bigl(Z_4-2LZ_3+CZ_2\bigr).
+\]
+The first four cumulants of \(S\) are
+\(p_1,\alpha p_2,2\alpha^2p_3,6\alpha^3p_4\).
+Set \(\mu=p_1/3\) and \(s_j=\sum_i(\lambda_i-\mu)^j\). Expanding
+the moments using these cumulants and \(s_4=s_2^2/2\) gives
+\[
+ Z_4-2LZ_3+CZ_2
+   =\alpha^2(\alpha+1)(3\mu^2s_2+12\mu s_3+2s_2^2).
+\]
+Order the eigenvalues as \(\lambda_1\ge\lambda_2\ge\lambda_3>0\) and
+write \(r=\mu-\lambda_3\), \(d=\lambda_1-\lambda_2\).
+The centered levels are \((r+d)/2,(r-d)/2,-r\), which give
+\[
+ 3\mu^2s_2+12\mu s_3+2s_2^2
+   =\tfrac92 r^2\lambda_3^2
+    +d^2\bigl(\tfrac32\mu^2+9\mu r+3r^2+\tfrac12 d^2\bigr)>0 .
+\]
+The first term is positive for a nonflat full-rank total, since
+\(r>0\). The length-four pair equality therefore forces \(B=0\).
+Applying the argument to every mark gives \(A_g=c_g M\) for a nonflat
+total, with constant conditional shares and consistent laws at every
+length.
+
+\paragraph{Sharpness in each field.}
+Use \(M=\operatorname{diag}(3,2,1)/3\) and \(A_\pm=(M\pm D)/2\).
+Take \(D\) to have zero diagonal and only the symmetric \(12\) and
+\(13\) entries nonzero. Use \((D_{12},D_{13})=(\sqrt7/6,1/6)\) over
+\(\mathbb R\) and \((1/3,1/6)\) over \(\mathbb C\).
+The Schur complements of the lower block of \(3(M\pm D)\) are
+\(15/8\) and \(9/4\), respectively, giving positive effects.
+The one-mark probability is \(1/2\) at every length. Exact gamma
+moments with \(B=D/2\) give
+\[
+\begin{array}{c|cc}
+ & Q_2(+,-)=Q_{3\downarrow2}(+,-) & Q_{4\downarrow2}(+,-)\\ \hline
+ \mathbb R & 7/32 & 779/3552\\
+ \mathbb C & 19/80 & 3433/14448
+\end{array}
+\]
+Exchangeability and the one-mark probabilities determine the remaining
+two-mark entries. The first two adjacent comparisons agree. The
+unequal pair marginal at length four rules out
+\(Q_{4\downarrow3}=Q_3\), proving sharpness.
+
+% Standalone section. Requires amsmath and amssymb.
+\section{The exact horizon in dimension four}\label{sec:rank-four}
+
+Let \(u\) be a real or complex Haar unit vector drawn once per block.
+Given \(u\), independent trials report label \(g\) with probability
+\(W_g=u^*A_gu\), where \(A_g\succeq0\) and
+\(0\ne M=\sum_g A_g\preceq I\).
+Writing \(S=\sum_g W_g\), the law conditioned on \(n\) successes is
+\[
+  Q_n(g_1,\ldots,g_n)
+   =\frac{\mathbb E[\prod_{j=1}^n W_{g_j}]}{\mathbb E[S^n]}.
+\]
+Let \(H_{\mathbb F}(d)\) be the least \(h\) such that equality of \(Q_n\)
+and the first \(n\) labels of \(Q_{n+1}\) for \(1\le n<h\) implies
+equality at every length for all finite alphabets in dimension \(d\).
+Then
+\[
+                    H_{\mathbb R}(4)=H_{\mathbb C}(4)=6.
+\]
+The bound and examples concern exact full-word probabilities in this
+sampling model.
+
+\paragraph{Upper bound.}
+It is enough to collapse the alphabet to each label \(A\) and its
+complement. The effects vanish on \(\ker M\). Restricting to the support of
+\(M\) preserves the selected laws since the squared projection contributes
+a common radial moment. For a flat active spectrum
+\(M=\lambda P_{\operatorname{supp}M}\), the total success probability is
+\(S=\lambda\|P_{\operatorname{supp}M}u\|^2\). The squared projection is
+independent of the active direction, on which the shares alone depend, so
+the selected laws agree at every length. For a nonflat spectrum we show
+that \(B=M^{-1/2}AM^{-1/2}\) is scalar for each label.
+
+Use an isotropic Gaussian in place of \(u\), with coordinate squares of
+shape \(\beta=1/2\) over \(\mathbb R\) and \(1\) over \(\mathbb C\), and
+unit scale. Let \(W=z^*Mz\) and \(X=z^*M^{1/2}BM^{1/2}z\).
+Agreement through six gives
+\(\mathbb E[X^k W^{n-k}]=c_k\mathbb E[W^n]\) for \(k\le n\le6\).
+Under tilt by \(e^{tW}\), the active scales for the \(s\) distinct levels
+\(\lambda_a\) become \(w_a=\lambda_a/(1-t\lambda_a)\).
+Clearing the denominator of \(\mathbb E_t[X^k]-c_k\mathbb E_t[W^k]\) by
+\(\prod_a(1-t\lambda_a)^k\) leaves degree at most \(k(s-1)\) and a zero
+of order at least \(7-k\). Thus \(sk\le6\) gives a rational identity.
+Its pole limits give the spherical moments of the diagonal blocks of
+\(B\), and \(t\to-\infty\) gives the full spherical moment. When \(s\le3\),
+the identities at \(k=1,2\) equate the full mean and second moment to
+those on any block. On a singleton block the quotient is constant,
+so both equalities force the full variance to vanish. This handles
+all nonflat active ranks at most three and the rank-four partitions
+\(1+3\) and \(1+1+2\).
+
+For four simple levels, centering by \(c_1 I\) sets every diagonal entry
+of \(B\) to zero. The cleared pair difference has the form
+\(t^5(a+bt)\). For \(F(x)=\prod_i(x-\lambda_i)\), evaluating its leading
+pole coefficients gives
+\[
+ a\lambda_i+b=-c_2\beta(\beta+1)\lambda_i^2 F'(\lambda_i)^2 .
+\]
+The values \(y_i=\lambda_i^2F'(\lambda_i)^2\) on the three largest
+levels are strictly below their chord at the middle level:
+\(y_4/y_3>(\lambda_4-\lambda_2)/(\lambda_3-\lambda_2)\), and \(y_2>0\).
+The right-hand side can therefore be affine only if \(c_2=0\),
+which forces the centered \(B\) to vanish.
+
+For \(2+2\), the first three tilted identities let us center and rescale
+a hypothetical nonscalar mark so both diagonal blocks are
+\(\operatorname{diag}(1,-1)\). For its off-diagonal block \(C\) they give
+\(N=\|C\|_F^2=4\beta/(2\beta+1)\),
+\(\lvert C_{11}\rvert=\lvert C_{22}\rvert\), and
+\(\lvert C_{12}\rvert=\lvert C_{21}\rvert\).
+Set \(\delta=16|C_{11}|^2+4|(CC^*)_{12}|^2\). With
+\(M_t=\operatorname{diag}(w_1,w_1,w_2,w_2)\) and
+\(T_j=\operatorname{tr}((M_tB)^j)\), block multiplication gives
+\[
+\begin{aligned}
+ T_2&=2w_1^2+2Nw_1w_2+2w_2^2,\\
+ T_4&=2(w_1^4+w_2^4)+4N(w_1^3w_2+w_1w_2^3)
+       +(N^2-4N+\delta)w_1^2w_2^2.
+\end{aligned}
+\]
+The fourth numerator divided by \(4!\) is
+\(\beta^2T_2^2/8+\beta T_4/4\). Dividing numerator and denominator by
+\(w_1^2w_2^2\) expresses the tilted ratio
+\(\mathbb E_t[X^4]/\mathbb E_t[W^4]\) as \(U(x)/V(x)\) for
+\(x=w_2/w_1+w_1/w_2-2\).
+Its derivative numerator \(U'V-UV'\) is
+\[
+\begin{cases}
+ -3x^2/8-(3/4+\delta/4)x-5\delta/8, &\mathbb F=\mathbb R,\\
+ -16x^2/3-(40/3+5\delta/2)x-7\delta, &\mathbb F=\mathbb C.
+\end{cases}
+\]
+Both are strictly negative for \(x>0\), with \(V>0\).
+At \(t=0\) the distinct levels give \(x>0\) and \(x'(0)>0\).
+The derivative of the ratio in \(t\) therefore contradicts the required
+equality of its fourth-mark values at lengths four and five.
+This exhausts the nonflat spectra.
+
+\paragraph{Lower witnesses.}
+Take \(M_0=\operatorname{diag}(14,10,13,5)\) and let \(D\) have only
+bipartite entries on the edges \(13,14,23,24\) and their adjoints.
+Set \(A_\pm=(M_0\pm D/100)/28\). The squared edge weights
+\(u_{ij}=|D_{ij}|^2\) below satisfy
+\(2\sum u_{ij}<500^2\), so both effects are positive definite,
+and their sum is \(M_0/14\preceq I\).
+For \(W=z^*M_0z\) and \(X=z^*Dz\) write
+\(r_{n,k}=\mathbb E[X^k W^{n-k}]/\mathbb E[W^n]\).
+Bipartite sign symmetry kills every odd \(k\), and each binary
+word probability or prefix probability expands in these ratios
+because the label shares are \((1\pm X/(100W))/2\).
+Consequently it is enough to match \(r_{n,2}\) at lengths two through
+five and \(r_{4,4}=r_{5,4}\). A change in the pair ratio at six gives a
+strict difference in the two-label marginal, so the full comparison fails.
+
+Over \(\mathbb R\), use the squared weights
+\[
+  \left((14494+\xi)/5,\ (8714-9\xi)/5,\ (4232+3\xi)/5,\ \xi\right),
+  \qquad 400\le\xi\le500 ,
+\]
+with only edge \(24\) negative. The pair ratios through five are \(8\)
+throughout the interval, and
+\(r_{6,2}-r_{5,2}=-61056/71560805\).
+The fourth gap \(r_{5,4}-r_{4,4}\) is continuous and has negative and
+positive signs at the two endpoints, respectively. Thus an interior
+root supplies the required real instrument.
+
+Over \(\mathbb C\), take squared weights
+\((23037,5187,11556,5300)\). Make the first three edges positive and
+choose the phase of \(D_{24}\) so that
+\[
+  T=\operatorname{Re}(D_{13}D_{24}\overline{D_{14}D_{23}})
+    =-\frac{251930329112}{3433}.
+\]
+The ratio \(T^2/(u_{13}u_{14}u_{23}u_{24})\) is
+\(\tfrac{80955217763368156516}{110016320849827935075}<1\),
+so the phase exists. It gives \(r_{4,4}=r_{5,4}\), pair ratios \(40\)
+through five and \(r_{6,2}-r_{5,2}=-162816/148725067\).
+The phase and the real endpoint signs follow from the
+bivariate determinant moment formula. The local proof companion
+gives the coefficient identities and an exact rational replay.
+
+\section{Horizons grow with dimension}\label{app:growth}
+
+\paragraph{Lemma (a growing lower bound).}
+Let $H_{\mathbb F}(d)$ be the least horizon through which adjacent
+word-marginal agreement forces agreement at every horizon for all finite
+families of effects with Haar initial direction on $\mathbb F^d$.
+For $\mathbb F=\mathbb R,\mathbb C$ and $d\ge4$,
+\[
+ H_{\mathbb F}(d)\ge2\lfloor d/4\rfloor+3.
+\]
+Two labels suffice. In dimension $4r$, $r\ge1$, both effects can be
+positive definite and their sum can have just two distinct eigenvalues.
+
+\paragraph{Proof.}
+Put $\beta=1/2$ or $1$ in the real or complex case, and $a=2r\beta$.
+Split $\mathbb F^{4r}$ into two blocks with bases $e_i,f_i$, and give $M$
+two distinct eigenvalues in $(0,1)$, one on each block. Let $P$ project
+onto the span of $\sqrt{c_i}e_i+\sqrt{1-c_i}f_i$, for $0<c_i<1$ to be
+chosen. Use effects $M^{1/2}[(1-\epsilon)P+\epsilon I/2]M^{1/2}$ and its
+complement in $M$, with $0<\epsilon<1$. For a Haar unit vector $u$, set
+$S=u^*Mu$, $v=M^{1/2}u/\sqrt S$, $p=v^*Pv$. The first mark share is
+$(1-\epsilon)p+\epsilon/2$. Conditional on the first block's squared
+norm $x$ in $v$, the block directions are independent and Haar.
+The latitude $x$ and $S$ determine each other.
+
+Take independent isotropic Gaussian vectors $g,h$ in the two blocks,
+with squared coordinate norms of gamma shape $\beta$ and unit scale.
+The exponential moment of the squared norm of the projection of
+$(\sqrt U g,\sqrt V h)$ is
+$G(U,V)=\prod_i[1-Uc_i-V(1-c_i)]^{-\beta}$ by independence of coordinate
+pairs. Conditioning first on the squared block radii, independent
+gamma variables of shape $a$, gives
+\[
+ \mathbb E[p^k\mid x]=
+ k!\sum_{i+j=k}\frac{x^i(1-x)^j}{(a)_i(a)_j}[U^iV^j]G .
+\]
+Indeed sign symmetry of each block kills terms of odd block degree,
+and integration of the remaining radius powers multiplies coefficients
+by $(a)_i(a)_j$. The notation $(a)_i$ denotes a rising factorial.
+The moments are constant through degree $2r+1$ if, to that total degree,
+$G$ agrees with $G_0=\mathbb E(1-UT-V(1-T))^{-a}$,
+where $T\sim\mathrm{Beta}(a,a)$. The beta integral gives coefficient
+$(a)_{i+j}(a)_i(a)_j/[(2a)_{i+j}i!j!]$, which yields the constant
+$(a)_k/(2a)_k$ by the binomial theorem.
+
+Choose $c_i$ in pairs $(1\pm\sqrt{X_j})/2$, $1\le j\le r$.
+For $D=1-(U+V)/2$ and $q=(U-V)/(2D)$ we have
+$D^aG=\prod_j(1-q^2X_j)^{-\beta}$ and $D^aG_0=F(q^2)$,
+where $F(q^2)=\mathbb E(1-q(2T-1))^{-a}$.
+It remains to express the degree-$r$ Taylor section $P_r(w)$ of
+$F(w)^{-1/\beta}$ as $\prod_j(1-wX_j)$ with $0<X_j<1$.
+
+For $z>1$ set $\rho=z+\sqrt{z^2-1}$, $h=1/\rho$. The beta integral gives
+\[
+ z^{-a}F(z^{-2})=(2h)^a\phi(h^2),\qquad
+ \phi(t)=\mathbb E(1-tY)^{-1/2},\quad Y\sim\mathrm{Beta}(a,1/2).
+\]
+Indeed, with $2T-1=\cos\theta$ the unnormalized integrand is
+$\sin^{2a-1}\theta/(z-\cos\theta)^a$. Set
+$e^{i\theta}=h+Re^{i\psi}$. Then $z-\cos\theta=R^2/(2h)$,
+$\sin\theta=R\sin\psi$, and
+$d\theta/R=d\psi/\sqrt{1-h^2\sin^2\psi}$. Substituting
+$Y=\sin^2\psi$ proves the formula, with normalization fixed at infinity.
+
+Let $f=\phi^{1/\beta}$. In both fields $f(t)=\mathbb E(1-tJ)^{-1}$
+for a nonconstant random variable $0<J<1$. Indeed the uniform angular
+average of $[A\cos^2\omega+B\sin^2\omega]^{-1}$ on $(0,\pi/2)$ is
+$(AB)^{-1/2}$ by substituting $\tan\omega$. Take $A=1-tY$ and take
+$B=1-tY'$ for an independent copy in the real case or $B=1$ in the
+complex case. Write $1/f=1-\sum_{n\ge1}b_nt^n$. All $b_n$ are positive.
+On $L^2(J)$ write multiplication by $J$ as
+$\left(\begin{smallmatrix}m&v_0^*\\v_0&C\end{smallmatrix}\right)$ along
+constants and their orthogonal complement. The Schur complement of
+$I-tJ$ gives $b_1=m$ and $b_n=\langle v_0,C^{n-2}v_0\rangle$ for
+$n\ge2$. Here $v_0\ne0$ and $C$ is positive with trivial kernel.
+Also $\sum_n b_n\le1$ by passing to $t\uparrow1$.
+
+Since $a/\beta=2r$, the polynomial part at infinity of
+$\rho^{2r}/f(\rho^{-2})$ is $2^{2r}z^{2r}P_r(z^{-2})$.
+Writing $T_m$ for the Chebyshev polynomial and using
+$\rho^m+\rho^{-m}=2T_m(z)$ gives this polynomial explicitly as
+\[
+ 2T_{2r}(z)-2\sum_{j=1}^{r-1}b_jT_{2r-2j}(z)-b_r .
+\]
+At $z=\cos(k\pi/(2r))$ its sign is $(-1)^k$, since the signed value
+is at least $2-2\sum_{j=1}^rb_j+b_r>0$. Its $2r$ roots are therefore
+simple, interior, paired and nonzero. Their squared values give the
+required $r$ distinct $X_j$. By Taylor truncation,
+$P_r(q^2)-F(q^2)^{-1/\beta}=O(q^{2r+2})$.
+The analytic power and the common nonvanishing factor $D^{-a}$ therefore
+give agreement of $G$ and $G_0$ in all total degrees below $2r+2$,
+since $q$ has zero constant term in $(U,V)$.
+
+A prefix of length $k$ at horizon $n$ has probability
+$\mathbb E[S^n B_k(p)]/\mathbb E S^n$ for a polynomial $B_k$ of
+degree at most $k$. Constancy of the conditional moments makes this
+independent of $n$ for $k\le2r+1$. Thus every adjacent deletion through
+$2r+2$ agrees. The all-horizon classification excludes consistency:
+$M$ has two positive eigenvalues and the first effect is not proportional
+to $M$. Equivalently, independence of $p$ and $S$ fails: at $x=1$ the
+shadow is supported in $[\min c_i,\max c_i]\subset(0,1)$, whereas the
+full-support direction $v$ can approach the kernel of $P$. The conditional
+laws depend weakly continuously on $x$, so this endpoint discrepancy
+also rules out almost-sure independence. Finally pad both effects by
+zero on $d-4r$ directions. The independent squared length of the
+active projection contributes the same $n$th-moment factor to numerator
+and denominator of every word law. Taking $r=\lfloor d/4\rfloor$ proves
+the lemma. \hfill$\square$
+
+\begin{samepage}
+\ResearchDisclosure
+Erno Pirinen proposed the motivating question and directed this AI-assisted mathematical investigation. Google Gemini 4 Neon drafted the manuscript and independently tested the classification. Anthropic Claude Fable 5.2 constructed the fifth-success example and reviewed the proofs within the project. OpenAI GPT-6.2 Astra developed the spectral and endpoint arguments, integrated the analysis and verified the code and formal certificates. The manuscript has not undergone external human specialist review.
+
+\paragraph{Additional horizon proofs.}
+Google Gemini 4 Neon and Anthropic Claude Fable 5.2 contributed the sharp low-dimensional arguments and exact witnesses. Anthropic Claude Fable 5.2 developed the projector construction for growing horizons. Google Gemini 4 Neon supplied a unified real and complex proof.
+
+OpenAI Codex typeset the earlier reading edition and checked its source and PDF rebuild. The model version for that work was unrecorded. OpenAI GPT-6.2 Sol reviewed the proofs and their presentation for this public edition and checked the updated source and reproducibility references. Anthropic Claude Opus 5.5 performed an independent pre-release check of the rank-four reduction and the dimension-five certificate logic.
+
+\par\end{samepage}
+
+\pdfbookmark[1]{References}{bibliography}
+\begin{thebibliography}{18}
+\setlength{\itemsep}{2pt}
+\bibitem{lukacs} E.~Lukacs. A characterization of the gamma distribution. \emph{Ann. Math. Statist.} 26 (1955), 319--324. \href{https://doi.org/10.1214/aoms/1177728549}{doi:10.1214/aoms/1177728549}.
+\bibitem{mosimann62} J.~E. Mosimann. On the compound multinomial distribution, the multivariate $\beta$-distribution, and correlations among proportions. \emph{Biometrika} 49 (1962), 65--82. \href{https://doi.org/10.1093/biomet/49.1-2.65}{doi:10.1093/biomet/49.1-2.65}.
+\bibitem{bobecka} K.~Bobecka and J.~Weso{\l}owski. Three dual regression schemes for the Lukacs theorem. \emph{Metrika} 56 (2002), 43--54.
+\bibitem{hillier} G.~Hillier. The density of a quadratic form in a vector uniformly distributed on the $n$-sphere. \emph{Econometric Theory} 17 (2001), 1--28. \href{https://doi.org/10.1017/S026646660117101X}{doi:10.1017/S026646660117101X}.
+\bibitem{dunkl} C.~F. Dunkl, P.~Gawron, {\L}.~Pawela, Z.~Pucha{\l}a and K.~{\.Z}yczkowski. Real numerical shadow and generalized B-splines. \emph{Linear Algebra Appl.} 479 (2015), 12--51. \href{https://arxiv.org/abs/1409.4941}{arXiv:1409.4941}.
+\bibitem{bao} Y.~Bao and R.~Kan. On the moments of ratios of quadratic forms in normal random variables. \emph{J. Multivariate Anal.} 117 (2013), 229--245. \href{https://doi.org/10.1016/j.jmva.2013.03.002}{doi:10.1016/j.jmva.2013.03.002}.
+\bibitem{forchini} G.~Forchini. The exact cumulative distribution function of a ratio of quadratic forms in normal variables, with application to the AR(1) model. \emph{Econometric Theory} 18 (2002), 823--852. \href{https://doi.org/10.1017/S0266466602184015}{doi:10.1017/S0266466602184015}.
+\bibitem{heijmans} R.~Heijmans. When does the expectation of a ratio equal the ratio of expectations? \emph{Statistical Papers} 40 (1999), 107--115. \href{https://doi.org/10.1007/BF02927114}{doi:10.1007/BF02927114}.
+\bibitem{conniffespencer} D.~Conniffe and J.~E. Spencer. When moments of ratios are ratios of moments. \emph{J. R. Stat. Soc. Ser.~D (The Statistician)} 50 (2001), 161--168. \href{https://doi.org/10.1111/1467-9884.00268}{doi:10.1111/1467-9884.00268}.
+\bibitem{magnus} J.~R. Magnus. On certain moments relating to ratios of quadratic forms in normal variables: Further results. \emph{Sankhy\={a}, Ser.~B} 52 (1990), 1--13.
+\bibitem{kamalov} M.~K. Kamalov. \emph{The distribution of quadratic forms in samples from a normal population} (in Russian). Tashkent, 1958, Ch.~IV, \S2, pp.~129--131. \href{https://eqworld.ipmnet.ru/ru/library/books/Kamalov1958ru.djvu}{Digitized monograph}.
+\bibitem{kamalovreview} E.~Lukacs. Review of M.~K. Kamalov, \emph{Condition for independence of ratios of quadratic forms}, Trudy Inst. Mat. Meh. 11 (1953), 88--91. \emph{Math. Rev.} 17, no.~8 (1956), 871e, MR0076261. \href{https://archive.org/details/sim_mathematical-reviews_1956-09_17_8/page/n58}{Printed review, p.~871}.
+\bibitem{lancaster} H.~O. Lancaster. Traces and cumulants of quadratic forms in normal variables. \emph{J. R. Stat. Soc. Ser.~B} 16 (1954), 247--254. \href{https://doi.org/10.1111/j.2517-6161.1954.tb00167.x}{doi:10.1111/j.2517-6161.1954.tb00167.x}.
+\bibitem{provost} S.~B. Provost, D.~Sanjel, and S.~Z. Sheng. On the distribution of the Pe\~na--Rodr\'iguez portmanteau statistic. \emph{Pak. J. Stat. Oper. Res.} 8 (2012), 415--432. \href{https://doi.org/10.18187/pjsor.v8i3.517}{doi:10.18187/pjsor.v8i3.517}.
+\bibitem{akers} C.~Akers et al. On observers in holographic maps. \href{https://arxiv.org/abs/2503.09681}{arXiv:2503.09681} (2025).
+\bibitem{mathaiprovost} A.~M. Mathai and S.~B. Provost. \emph{Quadratic Forms in Random Variables: Theory and Applications}. Statistics: Textbooks and Monographs, vol.~126. Marcel Dekker, 1992. \href{https://lccn.loc.gov/91040165}{Library of Congress record}.
+\bibitem{kaganlinnikrao} A.~M. Kagan, Yu.~V. Linnik and C.~R. Rao. \emph{Characterization Problems in Mathematical Statistics}. Translated by B.~Ramachandran. Wiley-Interscience, New York, 1973. \href{https://www.gbv.de/dms/hbz/toc/ht001439368.pdf}{Contents}.
+\bibitem{horizon_companion} E.~Pirinen. \emph{Seven Successes Suffice in Five Dimensions}. Companion note, version~1.0.0, 1 December 2026. \href{https://doi.org/10.5281/zenodo.24730807}{doi:10.5281/zenodo.24730807}.
+\end{thebibliography}
+\end{document}

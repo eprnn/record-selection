@@ -1,0 +1,102 @@
+\paragraph{Lemma (a growing lower bound).}
+Let $H_{\mathbb F}(d)$ be the least horizon through which adjacent
+word-marginal agreement forces agreement at every horizon for all finite
+families of effects with Haar initial direction on $\mathbb F^d$.
+For $\mathbb F=\mathbb R,\mathbb C$ and $d\ge4$,
+\[
+ H_{\mathbb F}(d)\ge2\lfloor d/4\rfloor+3.
+\]
+Two labels suffice. In dimension $4r$, $r\ge1$, both effects can be
+positive definite and their sum can have just two distinct eigenvalues.
+
+\paragraph{Proof.}
+Put $\beta=1/2$ or $1$ in the real or complex case, and $a=2r\beta$.
+Split $\mathbb F^{4r}$ into two blocks with bases $e_i,f_i$, and give $M$
+two distinct eigenvalues in $(0,1)$, one on each block. Let $P$ project
+onto the span of $\sqrt{c_i}e_i+\sqrt{1-c_i}f_i$, for $0<c_i<1$ to be
+chosen. Use effects $M^{1/2}[(1-\epsilon)P+\epsilon I/2]M^{1/2}$ and its
+complement in $M$, with $0<\epsilon<1$. For a Haar unit vector $u$, set
+$S=u^*Mu$, $v=M^{1/2}u/\sqrt S$, $p=v^*Pv$. The first mark share is
+$(1-\epsilon)p+\epsilon/2$. Conditional on the first block's squared
+norm $x$ in $v$, the block directions are independent and Haar.
+The latitude $x$ and $S$ determine each other.
+
+Take independent isotropic Gaussian vectors $g,h$ in the two blocks,
+with squared coordinate norms of gamma shape $\beta$ and unit scale.
+The exponential moment of the squared norm of the projection of
+$(\sqrt U g,\sqrt V h)$ is
+$G(U,V)=\prod_i[1-Uc_i-V(1-c_i)]^{-\beta}$ by independence of coordinate
+pairs. Conditioning first on the squared block radii, independent
+gamma variables of shape $a$, gives
+\[
+ \mathbb E[p^k\mid x]=
+ k!\sum_{i+j=k}\frac{x^i(1-x)^j}{(a)_i(a)_j}[U^iV^j]G .
+\]
+Indeed sign symmetry of each block kills terms of odd block degree,
+and integration of the remaining radius powers multiplies coefficients
+by $(a)_i(a)_j$. The notation $(a)_i$ denotes a rising factorial.
+The moments are constant through degree $2r+1$ if, to that total degree,
+$G$ agrees with $G_0=\mathbb E(1-UT-V(1-T))^{-a}$,
+where $T\sim\mathrm{Beta}(a,a)$. The beta integral gives coefficient
+$(a)_{i+j}(a)_i(a)_j/[(2a)_{i+j}i!j!]$, which yields the constant
+$(a)_k/(2a)_k$ by the binomial theorem.
+
+Choose $c_i$ in pairs $(1\pm\sqrt{X_j})/2$, $1\le j\le r$.
+For $D=1-(U+V)/2$ and $q=(U-V)/(2D)$ we have
+$D^aG=\prod_j(1-q^2X_j)^{-\beta}$ and $D^aG_0=F(q^2)$,
+where $F(q^2)=\mathbb E(1-q(2T-1))^{-a}$.
+It remains to express the degree-$r$ Taylor section $P_r(w)$ of
+$F(w)^{-1/\beta}$ as $\prod_j(1-wX_j)$ with $0<X_j<1$.
+
+For $z>1$ set $\rho=z+\sqrt{z^2-1}$, $h=1/\rho$. The beta integral gives
+\[
+ z^{-a}F(z^{-2})=(2h)^a\phi(h^2),\qquad
+ \phi(t)=\mathbb E(1-tY)^{-1/2},\quad Y\sim\mathrm{Beta}(a,1/2).
+\]
+Indeed, with $2T-1=\cos\theta$ the unnormalized integrand is
+$\sin^{2a-1}\theta/(z-\cos\theta)^a$. Set
+$e^{i\theta}=h+Re^{i\psi}$. Then $z-\cos\theta=R^2/(2h)$,
+$\sin\theta=R\sin\psi$, and
+$d\theta/R=d\psi/\sqrt{1-h^2\sin^2\psi}$. Substituting
+$Y=\sin^2\psi$ proves the formula, with normalization fixed at infinity.
+
+Let $f=\phi^{1/\beta}$. In both fields $f(t)=\mathbb E(1-tJ)^{-1}$
+for a nonconstant random variable $0<J<1$. Indeed the uniform angular
+average of $[A\cos^2\omega+B\sin^2\omega]^{-1}$ on $(0,\pi/2)$ is
+$(AB)^{-1/2}$ by substituting $\tan\omega$. Take $A=1-tY$ and take
+$B=1-tY'$ for an independent copy in the real case or $B=1$ in the
+complex case. Write $1/f=1-\sum_{n\ge1}b_nt^n$. All $b_n$ are positive.
+On $L^2(J)$ write multiplication by $J$ as
+$\left(\begin{smallmatrix}m&v_0^*\\v_0&C\end{smallmatrix}\right)$ along
+constants and their orthogonal complement. The Schur complement of
+$I-tJ$ gives $b_1=m$ and $b_n=\langle v_0,C^{n-2}v_0\rangle$ for
+$n\ge2$. Here $v_0\ne0$ and $C$ is positive with trivial kernel.
+Also $\sum_n b_n\le1$ by passing to $t\uparrow1$.
+
+Since $a/\beta=2r$, the polynomial part at infinity of
+$\rho^{2r}/f(\rho^{-2})$ is $2^{2r}z^{2r}P_r(z^{-2})$.
+Writing $T_m$ for the Chebyshev polynomial and using
+$\rho^m+\rho^{-m}=2T_m(z)$ gives this polynomial explicitly as
+\[
+ 2T_{2r}(z)-2\sum_{j=1}^{r-1}b_jT_{2r-2j}(z)-b_r .
+\]
+At $z=\cos(k\pi/(2r))$ its sign is $(-1)^k$, since the signed value
+is at least $2-2\sum_{j=1}^rb_j+b_r>0$. Its $2r$ roots are therefore
+simple, interior, paired and nonzero. Their squared values give the
+required $r$ distinct $X_j$.
+
+A prefix of length $k$ at horizon $n$ has probability
+$\mathbb E[S^n B_k(p)]/\mathbb E S^n$ for a polynomial $B_k$ of
+degree at most $k$. Constancy of the conditional moments makes this
+independent of $n$ for $k\le2r+1$. Thus every adjacent deletion through
+$2r+2$ agrees. The all-horizon classification excludes consistency:
+$M$ has two positive eigenvalues and the first effect is not proportional
+to $M$. Equivalently, independence of $p$ and $S$ fails: at $x=1$ the
+shadow is supported in $[\min c_i,\max c_i]\subset(0,1)$, whereas the
+full-support direction $v$ can approach the kernel of $P$. The conditional
+laws depend weakly continuously on $x$, so this endpoint discrepancy
+also rules out almost-sure independence. Finally pad both effects by
+zero on $d-4r$ directions. The independent squared length of the
+active projection contributes the same $n$th-moment factor to numerator
+and denominator of every word law. Taking $r=\lfloor d/4\rfloor$ proves
+the lemma. \hfill$\square$

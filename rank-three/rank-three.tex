@@ -1,0 +1,139 @@
+\section{The sharp horizon in dimension three}
+\label{app:rank-three}
+
+For either \(\mathbb F=\mathbb R\) or \(\mathbb C\), let the block
+preparation be uniform on the unit sphere of \(\mathbb F^3\), with
+positive semidefinite effects \(A_g\) and \(0\ne M=\sum_g A_g\preceq I\).
+Write \(Q_n\) for the law conditioned on success of all \(n\) trials,
+with the same direction \(u\) throughout the block:
+\[
+ Q_n(g_1,\ldots,g_n)=
+ \frac{\mathbb E_u[\prod_{j=1}^n (u^*A_{g_j}u)]}
+      {\mathbb E_u[(u^*Mu)^n]}.
+\]
+Let \(Q_{n\downarrow k}\) be its first-\(k\) marginal. The three conditions \(Q_{2\downarrow1}=Q_1\),
+\(Q_{3\downarrow2}=Q_2\), and \(Q_{4\downarrow2}=Q_2\) suffice for
+consistency at every length. The usual adjacent comparisons through
+length four imply them. The examples below show
+\(H_{\mathbb R}(3)=H_{\mathbb C}(3)=4\).
+
+\paragraph{Reduction and centering.}
+It is enough to consider each label as a binary mark with effects
+\(A\) and \(M-A\). All effects are supported on the range of \(M\)
+by positivity. The squared projection of the uniform vector onto this
+range is independent of its direction. Its \(n\)-th moment cancels
+from the numerator and denominator of each length-\(n\) probability ratio, so we may
+work on the active space. If \(M\) is flat on that space, selection
+does not change the direction law and all deletions agree.
+
+On a nonflat active space, replace the sphere direction by a standard
+isotropic Gaussian \(X\) with \(\mathbb E|X_i|^2=1\). Its independent
+radius cancels from the homogeneous probability ratios. With
+\(S=X^*MX\) and \(Z_j=\mathbb E[S^j]\), define
+\[
+ t=\frac{\operatorname{tr}A}{\operatorname{tr}M},\qquad
+ B=A-tM,\qquad T=X^*BX.
+\]
+In an eigenbasis of \(M\), the weights \(Y_i=|X_i|^2\) are independent
+gamma variables of shape \(1/\alpha\) and scale \(\alpha\), where
+\(\alpha=2\) over \(\mathbb R\) and \(\alpha=1\) over \(\mathbb C\).
+Put \(p_j=\sum_i\lambda_i^j\) for the active eigenvalues.
+The one-mark equalities at lengths one, two and three give
+\(\mathbb E[T]=\mathbb E[TS]=\mathbb E[TS^2]=0\).
+Terms of \(T\) off the diagonal average to zero against powers of \(S\).
+Weighting the gamma law by \(Y_i\) raises its shape by one. The new
+mean of \(S\) is \(p_1+\alpha\lambda_i\) and its variance is
+\(\alpha p_2+\alpha^2\lambda_i^2\). The three equalities thus give
+\[
+ \sum_i B_{ii}=\sum_i B_{ii}\lambda_i
+   =\sum_i B_{ii}\lambda_i^2=0.
+\]
+With distinct active eigenvalues these imply zero diagonal by the
+Vandermonde equations. In the nonflat three-dimensional case with a
+double eigenvalue, the singleton diagonal entry is zero and the
+two-dimensional block is traceless. Diagonalizing that block and
+applying a \(45^\circ\) rotation gives zero diagonal without changing
+\(M\). This works over both fields.
+
+Set \(b_j=\mathbb E[T^2S^j]\). In the zero-diagonal basis,
+\(\mathbb E[TS^j]=0\) for all \(j\). The repeated-mark probability is
+\[
+ Q_{n\downarrow2}(+,+)=t^2+\frac{b_{n-2}}{Z_n}.
+\]
+Sign invariance over \(\mathbb R\) and phase invariance over \(\mathbb C\)
+give
+\[
+ b_j=2\alpha\sum_{i<k}|B_{ik}|^2\mathbb E[Y_iY_kS^j].
+\]
+In particular, \(b_0>0\) if \(B\ne0\).
+
+\paragraph{Two-dimensional support.}
+For two distinct active eigenvalues, the only pair has
+\(\mathbb E[Y_1Y_2S]=(1+\alpha)p_1\).
+The gamma moments give
+\[
+ Z_3-(1+\alpha)p_1Z_2
+   =\alpha(1+\alpha)p_1(\lambda_1-\lambda_2)^2>0.
+\]
+If \(b_0>0\), then \(b_1/b_0=(1+\alpha)p_1<Z_3/Z_2\), contradicting
+\(Q_{3\downarrow2}=Q_2\). A one-dimensional active total is flat.
+
+\paragraph{Three active coordinates.}
+For a pair \(i<k\), let \(\ell\) be the remaining index. Weighting by
+\(Y_iY_k\) raises two gamma shapes by one. Under that probability law
+the mean and variance of \(S\) are
+\[
+ m_1=(1+\alpha)p_1-\alpha\lambda_\ell,\qquad
+ \sigma^2=\alpha(1+\alpha)p_2-\alpha^2\lambda_\ell^2 .
+\]
+The terms in \(\lambda_\ell^2\) cancel in \(m_1^2+\sigma^2\).
+Writing \(L=(1+\alpha)p_1\) and \(C=L^2-\alpha(1+\alpha)p_2\), the
+pair's second moment is \(2Lm_1-C\). Summing over pairs gives
+\(b_2=2Lb_1-Cb_0\). The length-three pair equality sets
+\(b_1=b_0 Z_3/Z_2\), so the length-four difference is
+\[
+ Q_2(+,+)-Q_{4\downarrow2}(+,+)
+ =\frac{b_0}{Z_2 Z_4}\bigl(Z_4-2LZ_3+CZ_2\bigr).
+\]
+The first four cumulants of \(S\) are
+\(p_1,\alpha p_2,2\alpha^2p_3,6\alpha^3p_4\).
+Set \(\mu=p_1/3\) and \(s_j=\sum_i(\lambda_i-\mu)^j\). Expanding
+the moments using these cumulants and \(s_4=s_2^2/2\) gives
+\[
+ Z_4-2LZ_3+CZ_2
+   =\alpha^2(\alpha+1)(3\mu^2s_2+12\mu s_3+2s_2^2).
+\]
+Order the eigenvalues as \(\lambda_1\ge\lambda_2\ge\lambda_3>0\) and
+write \(r=\mu-\lambda_3\), \(d=\lambda_1-\lambda_2\).
+The centered levels are \((r+d)/2,(r-d)/2,-r\), which give
+\[
+ 3\mu^2s_2+12\mu s_3+2s_2^2
+   =\tfrac92 r^2\lambda_3^2
+    +d^2\bigl(\tfrac32\mu^2+9\mu r+3r^2+\tfrac12 d^2\bigr)>0 .
+\]
+The first term is positive for a nonflat full-rank total, since
+\(r>0\). The length-four pair equality therefore forces \(B=0\).
+Applying the argument to every mark gives \(A_g=c_g M\) for a nonflat
+total, with constant conditional shares and consistent laws at every
+length.
+
+\paragraph{Sharpness in each field.}
+Use \(M=\operatorname{diag}(3,2,1)/3\) and \(A_\pm=(M\pm D)/2\).
+Take \(D\) to have zero diagonal and only the symmetric \(12\) and
+\(13\) entries nonzero. Use \((D_{12},D_{13})=(\sqrt7/6,1/6)\) over
+\(\mathbb R\) and \((1/3,1/6)\) over \(\mathbb C\).
+The Schur complements of the lower block of \(3(M\pm D)\) are
+\(15/8\) and \(9/4\), respectively, giving positive effects.
+The one-mark probability is \(1/2\) at every length. Exact gamma
+moments with \(B=D/2\) give
+\[
+\begin{array}{c|cc}
+ & Q_2(+,-)=Q_{3\downarrow2}(+,-) & Q_{4\downarrow2}(+,-)\\ \hline
+ \mathbb R & 7/32 & 779/3552\\
+ \mathbb C & 19/80 & 3433/14448
+\end{array}
+\]
+Exchangeability and the one-mark probabilities determine the remaining
+two-mark entries. The first two adjacent comparisons agree. The
+unequal pair marginal at length four rules out
+\(Q_{4\downarrow3}=Q_3\), proving sharpness.

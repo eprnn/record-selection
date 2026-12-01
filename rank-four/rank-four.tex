@@ -1,0 +1,138 @@
+% Standalone section. Requires amsmath and amssymb.
+\section{The exact horizon in dimension four}\label{sec:rank-four}
+
+Let \(u\) be a real or complex Haar unit vector drawn once per block.
+Given \(u\), independent trials report label \(g\) with probability
+\(W_g=u^*A_gu\), where \(A_g\succeq0\) and
+\(0\ne M=\sum_g A_g\preceq I\).
+Writing \(S=\sum_g W_g\), the law conditioned on \(n\) successes is
+\[
+  Q_n(g_1,\ldots,g_n)
+   =\frac{\mathbb E[\prod_{j=1}^n W_{g_j}]}{\mathbb E[S^n]}.
+\]
+Let \(H_{\mathbb F}(d)\) be the least \(h\) such that equality of \(Q_n\)
+and the first \(n\) labels of \(Q_{n+1}\) for \(1\le n<h\) implies
+equality at every length for all finite alphabets in dimension \(d\).
+Then
+\[
+                    H_{\mathbb R}(4)=H_{\mathbb C}(4)=6.
+\]
+The bound and examples concern exact full-word probabilities in this
+sampling model.
+
+\paragraph{Upper bound.}
+It is enough to collapse the alphabet to each label \(A\) and its
+complement. The effects vanish on \(\ker M\). Restricting to the support of
+\(M\) preserves the selected laws since the squared projection contributes
+a common radial moment. For a flat active spectrum
+\(M=\lambda P_{\operatorname{supp}M}\), the total success probability is
+\(S=\lambda\|P_{\operatorname{supp}M}u\|^2\). The squared projection is
+independent of the active direction, on which the shares alone depend, so
+the selected laws agree at every length. For a nonflat spectrum we show
+that \(B=M^{-1/2}AM^{-1/2}\) is scalar for each label.
+
+Use an isotropic Gaussian in place of \(u\), with coordinate squares of
+shape \(\beta=1/2\) over \(\mathbb R\) and \(1\) over \(\mathbb C\), and
+unit scale. Let \(W=z^*Mz\) and \(X=z^*M^{1/2}BM^{1/2}z\).
+Agreement through six gives
+\(\mathbb E[X^k W^{n-k}]=c_k\mathbb E[W^n]\) for \(k\le n\le6\).
+Under tilt by \(e^{tW}\), the active scales for the \(s\) distinct levels
+\(\lambda_a\) become \(w_a=\lambda_a/(1-t\lambda_a)\).
+Clearing the denominator of \(\mathbb E_t[X^k]-c_k\mathbb E_t[W^k]\) by
+\(\prod_a(1-t\lambda_a)^k\) leaves degree at most \(k(s-1)\) and a zero
+of order at least \(7-k\). Thus \(sk\le6\) gives a rational identity.
+Its pole limits give the spherical moments of the diagonal blocks of
+\(B\), and \(t\to-\infty\) gives the full spherical moment. A singleton
+and \(k=1,2\) force zero full variance whenever \(s\le3\). This handles
+all nonflat active ranks at most three and the rank-four partitions
+\(1+3\) and \(1+1+2\).
+
+For four simple levels, centering by \(c_1 I\) sets every diagonal entry
+of \(B\) to zero. The cleared pair difference has the form
+\(t^5(a+bt)\). For \(F(x)=\prod_i(x-\lambda_i)\), evaluating its leading
+pole coefficients gives
+\[
+ a\lambda_i+b=-c_2\beta(\beta+1)\lambda_i^2 F'(\lambda_i)^2 .
+\]
+The values \(y_i=\lambda_i^2F'(\lambda_i)^2\) on the three largest
+levels are strictly below their chord at the middle level:
+\(y_4/y_3>(\lambda_4-\lambda_2)/(\lambda_3-\lambda_2)\), and \(y_2>0\).
+The right-hand side can therefore be affine only if \(c_2=0\),
+which forces the centered \(B\) to vanish.
+
+For \(2+2\), the first three tilted identities let us center and rescale
+a hypothetical nonscalar mark so both diagonal blocks are
+\(\operatorname{diag}(1,-1)\). For its off-diagonal block \(C\) they give
+\(N=\|C\|_F^2=4\beta/(2\beta+1)\),
+\(\lvert C_{11}\rvert=\lvert C_{22}\rvert\), and
+\(\lvert C_{12}\rvert=\lvert C_{21}\rvert\).
+Set \(\delta=16|C_{11}|^2+4|(CC^*)_{12}|^2\). With
+\(M_t=\operatorname{diag}(w_1,w_1,w_2,w_2)\) and
+\(T_j=\operatorname{tr}((M_tB)^j)\), block multiplication gives
+\[
+\begin{aligned}
+ T_2&=2w_1^2+2Nw_1w_2+2w_2^2,\\
+ T_4&=2(w_1^4+w_2^4)+4N(w_1^3w_2+w_1w_2^3)
+       +(N^2-4N+\delta)w_1^2w_2^2.
+\end{aligned}
+\]
+The fourth numerator divided by \(4!\) is
+\(\beta^2T_2^2/8+\beta T_4/4\). Dividing numerator and denominator by
+\(w_1^2w_2^2\) expresses the tilted ratio
+\(\mathbb E_t[X^4]/\mathbb E_t[W^4]\) as \(U(x)/V(x)\) for
+\(x=w_2/w_1+w_1/w_2-2\).
+Its derivative numerator \(U'V-UV'\) is
+\[
+\begin{cases}
+ -3x^2/8-(3/4+\delta/4)x-5\delta/8, &\mathbb F=\mathbb R,\\
+ -16x^2/3-(40/3+5\delta/2)x-7\delta, &\mathbb F=\mathbb C.
+\end{cases}
+\]
+Both are strictly negative for \(x>0\), with \(V>0\).
+At \(t=0\) the distinct levels give \(x>0\) and \(x'(0)>0\).
+The derivative of the ratio in \(t\) therefore contradicts the required
+equality of its fourth-mark values at lengths four and five.
+This exhausts the nonflat spectra.
+
+\paragraph{Lower witnesses.}
+Take \(M_0=\operatorname{diag}(14,10,13,5)\) and let \(D\) have only
+bipartite entries on the edges \(13,14,23,24\) and their adjoints.
+Set \(A_\pm=(M_0\pm D/100)/28\). The squared edge weights
+\(u_{ij}=|D_{ij}|^2\) below satisfy
+\(2\sum u_{ij}<500^2\), so both effects are positive definite,
+and their sum is \(M_0/14\preceq I\).
+For \(W=z^*M_0z\) and \(X=z^*Dz\) write
+\(r_{n,k}=\mathbb E[X^k W^{n-k}]/\mathbb E[W^n]\).
+Bipartite sign symmetry kills every odd \(k\), and each binary
+word probability or prefix probability expands in these ratios
+because the label shares are \((1\pm X/(100W))/2\).
+Consequently it is enough to match \(r_{n,2}\) at lengths two through
+five and \(r_{4,4}=r_{5,4}\). A change in the pair ratio at six gives a
+strict difference in the two-label marginal, so the full comparison fails.
+
+Over \(\mathbb R\), use the squared weights
+\[
+  \left((14494+\xi)/5,\ (8714-9\xi)/5,\ (4232+3\xi)/5,\ \xi\right),
+  \qquad 400\le\xi\le500 ,
+\]
+with only edge \(24\) negative. The pair ratios through five are \(8\)
+throughout the interval, and
+\(r_{6,2}-r_{5,2}=-61056/71560805\).
+The fourth gap \(r_{5,4}-r_{4,4}\) is continuous and has negative and
+positive signs at the two endpoints, respectively. Thus an interior
+root supplies the required real instrument.
+
+Over \(\mathbb C\), take squared weights
+\((23037,5187,11556,5300)\). Make the first three edges positive and
+choose the phase of \(D_{24}\) so that
+\[
+  T=\operatorname{Re}(D_{13}D_{24}\overline{D_{14}D_{23}})
+    =-\frac{251930329112}{3433}.
+\]
+The ratio \(T^2/(u_{13}u_{14}u_{23}u_{24})\) is
+\(\tfrac{80955217763368156516}{110016320849827935075}<1\),
+so the phase exists. It gives \(r_{4,4}=r_{5,4}\), pair ratios \(40\)
+through five and \(r_{6,2}-r_{5,2}=-162816/148725067\).
+The phase and the real endpoint signs follow from the
+bivariate determinant moment formula. The local proof companion
+gives the coefficient identities and an exact rational replay.

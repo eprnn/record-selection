@@ -1,0 +1,10 @@
+Complex witness
+phase cosine squared: 80955217763368156516/110016320849827935075
+signed cycle: -251930329112/3433
+pair ratios through length six: 40 40 40 40 5948839864/148725067
+Real witness
+pair ratios through length six: 8 8 8 8 572425384/71560805
+pair gap at 6->5: -61056/71560805
+t = 400, fourth gap sign = -1, squared difference = 112944524920265013504/463208369600745015625
+t = 500, fourth gap sign = +1, squared difference = -70354192960509696/192923102707515625
+Both fourth-moment ratios and upper-bound Wronskians verified as affine polynomial identities in delta.

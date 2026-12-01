@@ -1,0 +1,10 @@
+r= 1 beta= 1/2 distinct interior roots= 1 next coefficient sign= -
+r= 1 beta= 1 distinct interior roots= 1 next coefficient sign= -
+r= 2 beta= 1/2 distinct interior roots= 2 next coefficient sign= +
+r= 2 beta= 1 distinct interior roots= 2 next coefficient sign= +
+r= 3 beta= 1/2 distinct interior roots= 3 next coefficient sign= +
+r= 3 beta= 1 distinct interior roots= 3 next coefficient sign= +
+r= 7 beta= 1/2 distinct interior roots= 7 next coefficient sign= +
+r= 7 beta= 1 distinct interior roots= 7 next coefficient sign= +
+r= 12 beta= 1/2 distinct interior roots= 12 next coefficient sign= +
+r= 12 beta= 1 distinct interior roots= 12 next coefficient sign= +

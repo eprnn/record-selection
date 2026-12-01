@@ -1,0 +1,373 @@
+% Build from this directory with Tectonic.
+\documentclass[a4paper,11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage{research-paper}
+\linespread{0.975}
+\hypersetup{pdftitle={Seven Successes Suffice in Five Dimensions},
+  pdfauthor={Erno Pirinen},
+  pdfsubject={Exact record-selection horizon for real and complex spherical preparations}}
+\newtheorem*{theorem}{Theorem}
+\newcommand{\E}{\mathbb E}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\F}{\mathbb F}
+
+\begin{document}
+\ResearchTitle{Seven Successes Suffice in Five Dimensions}{Sharp real and complex horizons for spherical record selection}{Erno Pirinen}{1 December 2026}
+
+\begin{abstract}
+A real or complex Haar direction is drawn once per block, and a block is retained only if every scheduled trial succeeds. In dimension five, equality between each selected word law of length one through six and the corresponding prefix law after one additional success implies equality at every length. In each field we construct a binary instrument whose first disagreement is between the six-label law and the six-label prefix retained after seven successes. The upper bound combines spectral reductions with exact algebraic certificates.
+\end{abstract}
+
+% research-claim: h5-exact@e2702268882e
+\begin{theorem}
+For real or complex spherical preparations in dimension five, agreement of the selected $n$-label law with the $n$-label prefix of the
+selected $(n+1)$-label law for $n=1,\ldots,6$ implies the same agreement
+at every length. In each field a binary instrument agrees for
+$n=1,\ldots,5$ and disagrees for $n=6$. Thus
+\[H_{\mathbb R}(5)=H_{\mathbb C}(5)=7.\]
+\end{theorem}
+The proof is computer-assisted. The accompanying record-selection paper
+develops the deletion problem and its lower-dimensional results. Here we
+use its rank-four upper bound, then treat the full-rank spectra by a pole
+rule and exact elimination. The proof archive gives the elimination
+certificates and their replay instructions.~\cite{companion}
+\section{The comparison}
+
+Draw a uniform unit vector $u\in\F^5$ once per block. Given $u$, trials
+are independent. Success with label $g$ has probability
+$W_g=u^*A_gu$, for positive semidefinite effects $A_g$ with
+$0\ne M=\sum_g A_g\preceq I$. Write $S=\sum_g W_g$ and $p_g=W_g/S$, well defined almost surely.
+Among blocks in which all $n$ scheduled trials succeed, the word law is
+\[
+  Q_n(g_1,\ldots,g_n)
+   =\frac{\E[S^n\prod_{j=1}^n p_{g_j}]}{\E[S^n]} .
+\]
+The comparison is between $Q_n$ and the first $n$ labels of $Q_{n+1}$.
+The horizon $H_{\F}(5)$ is the least $h$ for which equality in these
+comparisons for $1\le n<h$ forces equality at every length, for every
+finite alphabet. These are exact population probabilities under the
+stated preparation and counting rule.
+
+\paragraph{Reduction to one mark.}
+Collapse the alphabet to a chosen label and its complement, with
+effects $A,M-A$. The full-record equalities imply every such binary
+equality. Each effect vanishes on $\ker M$ since $0\preceq A_g\preceq M$.
+On the support of $M$, whiten $A$ to
+$B=M^{-1/2}AM^{-1/2}$. If each binary test forces $B$ scalar, every
+conditional share $p_g$ is constant and the whole alphabet is consistent.
+A flat active spectrum of $M$ already gives consistency because the
+direction on its support is independent of the squared projection onto
+that support. At active rank $r<5$, write the projected vector as $\sqrt R\,v$,
+where $v$ is Haar on the support and independent of $R$. Each retained
+word of length $n$ has the same factor $\E[R^n]$ in its numerator and
+denominator. Hence restriction and padding by silent directions
+preserve every selected law. The rank-four bound $H_{\F}(4)\le6$
+% research-claim: h4-upper@bde436758bfc
+(Appendix B of the record-selection paper~\cite{record-selection})
+therefore handles every active rank at most four in either field.
+Section H1 of the proof archive specifies the dependency.~\cite[Section H1]{companion}
+
+
+\paragraph{Rank-four multiplicities.}
+The flat partition $4$ gives consistency directly. The partitions $3+1$
+and $2+1+1$ have a singleton and at most three distinct levels, so the
+spectral pole rule below applies by length six. For $2+2$, the fourth-mark
+condition is excluded by an exact Wronskian sign test. For $1+1+1+1$, the
+cleared second-mark condition gives an affine interpolation at the four
+spectral nodes. The strict secant inequality on the three largest nodes
+forces the associated coefficient to vanish, after which the singleton
+argument applies. Section H1 gives the written reductions and exact checks
+for these last two cases.
+
+\paragraph{Tilted moments.}
+Replace the unit vector by an isotropic Gaussian $z$, which leaves the
+ratios of homogeneous moments unchanged. Its squared coordinates have
+gamma shape $\beta=1/2$ over $\mathbb R$ and $1$ over $\mathbb C$ with
+unit scale. Put $W=z^*Mz$ and $X=z^*M^{1/2}BM^{1/2}z$. Under normalized
+tilt by $e^{tW}$ the active scales are $x_i/(1-tx_i)$ for the
+eigenvalues $x_i$ of $M$. The probability that the first $k$ labels
+are marked in a retained block of length $n$ is
+$\E[X^kW^{n-k}]/\E[W^n]$. Repeated deletion through $h$ makes this
+ratio a constant $c_k$ for $k\le n\le h$. This conclusion also holds
+after replacing $X$ by $X-\lambda W$, by expanding its powers. Thus $\E_t[X^k]-c_k\E_t[W^k]$ has a zero
+of order at least $h-k+1$ at $t=0$.
+
+\section{Which active spectra require new tests?}
+
+With $s$ distinct positive scales, clearing the $k$th tilted difference
+by $\prod_{a=1}^s(1-tx_a)^k$ leaves degree at most $k(s-1)$.
+Consequently $h\ge sk$ gives a rational identity. At $t\to-\infty$
+it gives the $k$th moment of the full spherical form $u^*Bu$.
+At a pole it gives the corresponding moment of the compressed form on
+that eigenspace. A singleton and $k=1,2$ then make the full variance
+zero, so $2s$ suffices. This covers the full-rank partitions $1+4$,
+$1+1+3$ and $1+2+2$. The flat partition $5$ is automatic.
+The remaining partitions are $1+1+1+2$, $1+1+1+1+1$ and $2+3$.~\cite[Section H2]{companion}
+
+\subsection{A fourth-mark determinant}
+
+Take a nonscalar mark passing through seven. Center it so each spectral
+block of $B$ is traceless, using the one-mark tilted identity.
+Let $W_t=\diag(x_i/(1-tx_i))$ with all five entries counted, $Y=BW_t$,
+and $Q(t)=\prod_{i=1}^5(1-tx_i)$. Write
+$m_k(C)=[v^k]\det(I-vC)^{-\beta}$, the tilted moment divided by $k!$
+when $C=Y$ or $W_t$. This follows by Gaussian integration in
+eigen-coordinates, with the usual trace expansion.~\cite{lancaster}
+As $\tr Y=0$,
+\[
+  m_2(Y)=\frac{\beta}{2}\tr(Y^2),\qquad
+  m_4(Y)=\frac{\beta(\beta+1)}{8}\tr(Y^2)^2-\beta e_4(Y),
+\]
+where $e_4$ is the sum of four-coordinate principal minors.
+The pair and fourth-mark differences have orders at least six and four,
+respectively. The polynomial $Qe_4(Y)$ is affine, since a minor uses
+four of the five entries of $W_t$. Comparing degrees two and three in
+the fourth-mark identity therefore forces
+\[
+  \Delta=U_2V_3-U_3V_2=0,\qquad
+  U_j=[t^j]Qm_2(W_t)^2,\qquad V_j=[t^j]Qm_4(W_t).
+\]
+Indeed the coefficients satisfy
+$c_2^2(\beta+1)U_j/(2\beta)=c_4V_j$ for $j=2,3$.
+The common multiplier is positive since a nonscalar centered mark has
+$c_2>0$. The determinant depends only on the success eigenvalues.~\cite[Section H3]{companion}
+
+% research-claim: h5-mixed@eda494281ce7
+\paragraph{One double level.}
+The pair equations equate the three singleton magnitudes
+$|x_iF'(x_i)|$, where $F$ has the distinct levels as its simple roots.
+Interpolation of these conditions reduces the spectrum, up to scale, to
+\[
+  q^2,\quad (1-q)/2,\quad (1+q)/2,\quad
+  q^2+1/2\ \text{(double)},\qquad 0<q<1,\quad q\ne1/2 .
+\]
+On this curve $\Delta$ is a positive multiple of $a^3P_\beta(a)$ with
+$a=q^2$ and a degree-eight polynomial $P_\beta$.
+For $(l,r)=(0,1/4)$ and $(1/4,1)$, every coefficient of
+$(1+y)^8P_\beta((l+ry)/(1+y))$ is positive in both fields.
+This excludes the entire physical curve, with arbitrary mark couplings.
+\cite[Section H3]{companion}
+
+% research-claim: h5-simple@e7285519eed3
+\section{Five simple levels}
+
+The one-mark identity makes the diagonal of $B$ zero. The tilted
+centered pair moment then has only simple poles, since it is a sum
+of $|B_{ij}|^2w_iw_j$ with $w_i=x_i/(1-tx_i)$ and $i\ne j$.
+The coefficient sequence of the total pair moment has additional
+terms proportional to $m\sum_i x_i^{m+1}$ at degree $m-1$.
+Applying $F$ to the forward shift on coefficient sequences
+annihilates the simple-pole contributions. Pair agreement through
+degree five, with the zero-sum residue identity at $m=0$, gives
+\[
+   \sum_i x_i^2 F'(x_i)=\sum_i x_i^3 F'(x_i)=0,
+   \qquad F(z)=\prod_{i=1}^5(z-x_i).
+\]
+Normalize $\sum_i x_i=1$ and write $F(z)=z^5-z^4+bz^3-cz^2+dz-e$.
+Newton sums make the two conditions linear in $d,e$.~\cite[Section H4]{companion}
+
+\paragraph{Singular linear system.}
+Its determinant is $-320b^2+76b+240c+1$. On the zero set,
+elimination gives $(4b-1)^2(60b-23)(80b-29)^2=0$.
+At $b=1/4$ this forces $c=0$, incompatible with positive roots.
+For the other two values use $p_j=\sum_i x_i^j$ and
+$H_k=\det(p_{i+j})_{0\le i,j<k}$. Five distinct real roots give
+$H_k>0$ for $k\le5$ by the evaluation Gram matrix.
+At $b=29/80$, $H_3$ has sign opposite to $8000d-27$, while
+$H_5$ is a positive multiple of $(8000d-27)^3(25600d-81)^2$.
+At $b=23/60$, positivity of $H_3,H_4$ would require
+$727/115200<d<7/1125$, an empty interval.~\cite[Section H3]{companion}
+
+\paragraph{Regular linear system.}
+Solve for $d,e$ as rational functions of $b,c$ and substitute into
+$\Delta$. Its numerator $Z_\beta(b,c)$ has degree six in $c$ with
+constant nonzero leading coefficient. Five distinct positive roots
+require $0<b<2/5$ and avoid the linear system's pole and the zeros of $F(0)$ and the discriminant of $F$.
+The verifier isolates in $b$ the real zeros of the $c$-discriminant
+of $Z_\beta$ and its $c$-resultants with these boundaries.
+On each open interval between these zeros, the real $c$-roots of
+$Z_\beta$ continue without merging or crossing a boundary.
+The positive-root count of $F$ is constant along each such root branch.
+A rational sample of $b$, joint isolation in $c$, and exact
+positive-root counts therefore decide the whole open interval. The verifier uses exact root-isolation routines in SymPy.\cite[Section H4]{companion}\cite{sympy}
+
+At a projection value, a nonsingular point of $Z_\beta=0$ lies on
+a local real arc by the implicit function theorem. The constant nonzero
+leading coefficient makes each fixed-$b$ fiber finite, so the arc
+also meets an open projection interval. If the point has five distinct
+positive eigenvalues, nearby points on the arc retain this property,
+contradicting the open-interval checks.
+For singular points the two partial-derivative resultants restrict $b$
+to $1/4,1/3,29/80,3/8,23/60,2/5$. The verifier checks the interior
+fibers directly. It examines 16 open intervals with 74 real root branches
+for $\beta=1/2$, and 14 with 60 for $\beta=1$. The computed counts on regular branches and admissible exceptional points are at most three, which excludes five positive roots of $F$.~\cite[Section H4]{companion}
+
+\subsection{A worked lift in the real case}
+Take $\beta=1/2$ and $b=1/5$. The pair-pencil determinant is proportional
+to $-240c-17/5$. Away from its zero the pair equations determine $d,e$
+uniquely. Substitution in the quartic-moment obstruction gives the
+following primitive sextic, up to sign:
+\[
+\begin{aligned}
+ Z(c)={}&29160000000000c^6+15977250000000c^5
+       +1204726500000c^4+14202720000c^3\\
+       &-843196875c^2-22505300c-149217 .
+\end{aligned}
+\]
+\begin{samepage}
+Joint rational isolation of $Z$ and the pencil, zero-root and
+quintic-discriminant walls gives the four real sections below.
+Each interval contains one simple zero of $Z$ and no wall.
+The last two columns count roots of
+$F(X)=X^5-X^4+bX^3-cX^2+dX-e$ by Sturm's theorem at the indicated
+rational midpoint.
+\[
+\begin{array}{c|c|cc}
+c\text{ interval}&c\text{ midpoint}&\#(X>0)&\#(X<0)\\ \hline
+(-6/13,-5/11)&-131/286&0&1\\
+(-2/37,-1/19)&-75/1406&1&0\\
+(-1/31,-1/32)&-63/1984&1&0\\
+(1/35,1/34)&69/2380&0&1
+\end{array}
+\]
+\end{samepage}
+The absence of a wall preserves both counts from each midpoint to the
+algebraic section. Thus none gives five distinct positive eigenvalues.
+For example, even on the section with positive $c$, the quintic has
+only one real root, which is negative. The archive includes a dedicated
+replay for this slice. At this $b$ the sextic discriminant
+and all of its resultants with the walls are nonzero, so the slice belongs
+to an open projection sector. The singular pair pencil $c=-17/1200$
+lies outside all four sections and requires its own branch of the proof.
+An exceptional $b$-fiber of the regular obstruction curve is a different
+case: the projection can be critical even where the pair pencil is invertible.
+
+% research-claim: h5-two-level@0df3de243d8d
+\section{The two-level case and sharpness}
+
+Write $M\propto\diag(1,1,q,q,q)$, $q>0$, $q\ne1$. The tilted identities
+for $k=1,2,3$ are exact because $2k\le7$. The first identity makes the
+centered diagonal blocks traceless, and the second equates both block
+variances to the positive full variance of a nonscalar mark. In
+particular $B_{11}\ne0$, so rescaling and blockwise diagonalization
+give $B_{11}=\diag(1,-1)$. Its symmetric spectrum gives $c_3=0$.
+The third identity then gives $\tr(B_{22}^3)=0$, since the third
+spherical moment of a traceless block is a positive multiple of its
+cubic trace. As $\tr B_{22}=0$, Newton's identities give
+$\tr(B_{22}^3)=3\det B_{22}$, hence $B_{22}=\diag(v,0,-v)$ in its eigenbasis.
+Put $T_j(u)=\tr[(\diag(1,1,u,u,u)B)^j]$.
+The exact first and third tilted identities give $T_1=T_3=0$. Divide the tilted fourth-mark
+difference by $4!w_1(t)^4$, with $w_1(t)=1/(1-t)$. In
+$u=q(1-t)/(1-qt)$ the resulting polynomial is proportional to
+$(u-q)^4$. Its constant, linear and leading coefficients eliminate
+the unknown cross-block terms, forcing
+\[
+  45q^4-90q^3-32=0\quad(\mathbb R),\qquad
+  3q^4-5q^3-2=0\quad(\mathbb C).
+\]
+This also fixes $T_4(u)$. Cayley--Hamilton gives
+$T_6=3T_2T_4/4-T_2^3/8$, so the sixth-mark ratio and its derivative
+are determined at the candidate $q$. Agreement from six to seven
+requires a zero derivative there since $u'(0)=q(q-1)\ne0$. The cleared derivative
+has a strictly negative coefficient remainder modulo the
+corresponding quartic, which precludes zero at a positive root.
+The argument covers arbitrary cross-block entries.~\cite[Section H5]{companion}
+
+% research-claim: h5-lower@4215b622a065
+\subsection*{Sharpness witnesses}
+For $q=2$ take the same diagonal blocks and an off-diagonal block
+$C=\left(\begin{smallmatrix}a&b&c\\-c&-b&-a\end{smallmatrix}\right)$.
+Reversing coordinate order within each block fixes $M$ and negates
+$B$, so all odd centered moments vanish. Write $N=\lVert C\rVert_F^2$.
+Set $K=8v(a^2-c^2)+N^2+4(2ac+b^2)^2$, the cross-block expression in the fourth-moment condition. The required values of $(v^2,N,b^2,K)$ are
+\[
+  (15/8,\;3/2,\;553/1210,\;129/484)\quad(\mathbb R),\qquad
+  (2,\;2,\;37/62,\;24/31)\quad(\mathbb C).
+\]
+With $L=N/2-b^2>0$, set $a=\sqrt L\cos(\theta/2)$ and
+$c=\sqrt L\sin(\theta/2)$. The verifier checks that
+$8vL\cos\theta+N^2+4(b^2+L\sin\theta)^2$ lies above and below $K$
+at $(\cos\theta,\sin\theta)=(1,0)$ and $(-12/13,-5/13)$, respectively.
+Continuity gives the required $a,c$.
+The paired eigenvalues of $B$ give
+$\lVert B\rVert_{\mathrm{op}}^2\le\tr(B^2)/2<9$, so both
+$A_\pm=M^{1/2}(I\pm B/3)M^{1/2}/2$ are positive for
+$M=\diag(1,1,2,2,2)/2$. Their sum is $M\preceq I$.
+For the unscaled levels $1,2$, the centered pair ratio is constant.
+Multiplying the tilted fourth-moment difference divided by $4!$
+by $(1-t)^4(1-2t)^4$ gives
+\[
+   \frac{3}{121}t^3-\frac{183}{968}t^4\quad(\mathbb R),\qquad
+   -\frac{16}{93}(t^3+t^4)\quad(\mathbb C).
+\]
+Thus the fourth-mark ratio agrees through length six and changes at
+seven. Every binary prefix probability of length $n$ is a linear combination
+of the retained centered moments of orders $0,\ldots,n$.
+For $n\le5$ only the constant, pair, fourth and vanishing odd moments
+occur, so all five comparisons agree. At $n=6$ a changing fourth moment
+already distinguishes the laws, by marginalizing to four labels.
+These instruments prove
+$H_{\F}(5)\ge7$ and the complete partition analysis proves
+$H_{\F}(5)\le7$.~\cite[Section H6]{companion}
+
+\section*{Reproducibility}
+
+The version 1.0.0 record, \href{https://doi.org/10.5281/zenodo.24730807}{\nolinkurl{10.5281/zenodo.24730807}},
+archives the source and checks. The \href{https://doi.org/10.5281/zenodo.24730805}{accompanying record-selection paper}
+has a separate version record. Both papers and the shared checks are also
+available at the \href{https://github.com/eprnn/record-selection/releases/tag/v1.0.0}{\texttt{v1.0.0} release tag}.
+
+The \emph{Five-dimensional proof companion} at
+\path{companion/five-dimensions/README.md} gives commands for six verification programs.
+The rank-four verifier supports the Wronskian signs used in the rank
+bridge. The quartic and projection-and-lifting verifiers check the mixed
+spectrum and the singular and regular simple spectra. The two-level
+and sharpness verifiers check the $2+3$ exclusion and the rational
+witness certificates. The sixth verifier provides an independent
+Bernstein route with separately identified numerical checks.
+
+The elimination uses rational arithmetic and exact real-root isolation.
+For the lower witnesses, exact coefficients and strict inequalities,
+together with the written intermediate-value argument, establish
+realizability and failure at seven. Numerical word differences are
+illustrative. The archive's optional Lean checks concern selected
+algebraic and rank results in the record-selection paper. The
+dimension-five theorem uses the written reductions and executable
+algebraic certificates.
+
+\ResearchDisclosure
+
+Erno Pirinen posed the motivating selection question and directed the
+AI-assisted mathematical research. Google Gemini 4 Neon supplied the
+sharp $2+3$ arguments, proposed the fourth-mark determinant and gave
+an independent Bernstein certificate using integer and rational arithmetic.
+OpenAI GPT-6.2 Astra independently derived the determinant
+and developed the mixed and simple spectral exclusions.
+Anthropic Claude Fable 5.2 independently derived the mixed spectral
+curve, reproduced the mixed determinant at six rational points in each
+field and the singular cases exactly, and reviewed the full proof within
+the project. This note has not undergone external human specialist review.
+
+OpenAI GPT-6.2 Sol contributed independent formal-scope and
+exact replay checks, technical editing, and verification of the source and
+PDF rebuild for this edition. Anthropic Claude Opus 5.5 performed an independent
+pre-release check of the rank-four reduction and the dimension-five certificate logic.
+
+\pdfbookmark[1]{References}{bibliography}
+\begin{thebibliography}{4}
+\small
+\setlength{\itemsep}{1pt}
+\bibitem{record-selection} E.~Pirinen,
+\emph{When Does Requiring One More Success Change Earlier Records?},
+version 1.0.0, 1 December 2026, Appendix B.
+\href{https://doi.org/10.5281/zenodo.24730805}{doi:10.5281/zenodo.24730805}.
+\bibitem{companion} E.~Pirinen with the AI contributions described above.
+\emph{Five-dimensional proof companion}, included in the edition archive.
+Proof sections H1--H7 and replay instructions in \path{companion/five-dimensions/README.md}.
+\bibitem{lancaster} H.~O. Lancaster, \emph{Traces and cumulants of quadratic forms in normal variables},
+J. R. Stat. Soc. B 16 (1954), 247--254. \href{https://doi.org/10.1111/j.2517-6161.1954.tb00167.x}{DOI}.
+\bibitem{sympy} SymPy 1.14, \href{https://docs.sympy.org/latest/modules/polys/reference.html}{Polynomial manipulation reference},
+\texttt{intervals} and \texttt{count\_roots}.
+\end{thebibliography}
+\end{document}

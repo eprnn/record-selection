@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "Please cite the paper you use. The main article and its five-dimensional proof companion each have a separate DOI."
+title: "Spherical record selection and sharp finite horizons"
+version: 1.0.0
+date-released: 2026-12-01
+repository-code: "https://github.com/eprnn/record-selection"
+authors:
+  - family-names: Pirinen
+    given-names: Erno
+references:
+  - type: article
+    title: "When Does Requiring One More Success Change Earlier Records?"
+    authors:
+      - family-names: Pirinen
+        given-names: Erno
+    doi: "10.5281/zenodo.24730805"
+  - type: article
+    title: "Seven Successes Suffice in Five Dimensions"
+    authors:
+      - family-names: Pirinen
+        given-names: Erno
+    doi: "10.5281/zenodo.24730807"
