@@ -7,16 +7,19 @@ repository-code: "https://github.com/eprnn/record-selection"
 authors:
   - family-names: Pirinen
     given-names: Erno
+    orcid: "https://orcid.org/0009-0006-7538-4661"
 references:
   - type: article
     title: "When Does Requiring One More Success Change Earlier Records?"
     authors:
       - family-names: Pirinen
         given-names: Erno
+        orcid: "https://orcid.org/0009-0006-7538-4661"
     doi: "10.5281/zenodo.24730805"
   - type: article
     title: "Seven Successes Suffice in Five Dimensions"
     authors:
       - family-names: Pirinen
         given-names: Erno
+        orcid: "https://orcid.org/0009-0006-7538-4661"
     doi: "10.5281/zenodo.24730807"
