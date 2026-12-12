@@ -6,11 +6,11 @@ These preprints update the layout, AI contributions and verification statements.
 
 **Seven Successes Suffice in Five Dimensions** · v1.0.1
 
-[PDF](editions/five-dimensional-horizon-v1.0.1/five-dimensional-horizon.pdf) · [Source](editions/five-dimensional-horizon-v1.0.1/paper-source.zip) · [Changes](editions/five-dimensional-horizon-v1.0.1/EDITION-NOTES.md) · [GitHub release](https://github.com/eprnn/record-selection/releases/tag/five-dimensional-horizon-v1.0.1) · [Paper page](https://ernopirinen.com/research/five-dimensional-horizon/)
+[PDF](editions/five-dimensional-horizon-v1.0.1/five-dimensional-horizon.pdf) · [Source](editions/five-dimensional-horizon-v1.0.1/paper-source.zip) · [Changes](editions/five-dimensional-horizon-v1.0.1/EDITION-NOTES.md) · [GitHub release](https://github.com/eprnn/record-selection/releases/tag/five-dimensional-horizon-v1.0.1) · [Paper page](https://ernopirinen.com/research/five-dimensional-horizon/) · [Zenodo](https://doi.org/10.5281/zenodo.25127632)
 
 **When Does Requiring One More Success Change Earlier Records?** · v1.0.1
 
-[PDF](editions/record-selection-v1.0.1/record-selection.pdf) · [Source](editions/record-selection-v1.0.1/paper-source.zip) · [Changes](editions/record-selection-v1.0.1/EDITION-NOTES.md) · [GitHub release](https://github.com/eprnn/record-selection/releases/tag/record-selection-v1.0.1) · [Paper page](https://ernopirinen.com/research/record-selection/)
+[PDF](editions/record-selection-v1.0.1/record-selection.pdf) · [Source](editions/record-selection-v1.0.1/paper-source.zip) · [Changes](editions/record-selection-v1.0.1/EDITION-NOTES.md) · [GitHub release](https://github.com/eprnn/record-selection/releases/tag/record-selection-v1.0.1) · [Paper page](https://ernopirinen.com/research/record-selection/) · [Zenodo](https://doi.org/10.5281/zenodo.25127629)
 
 ## Research and earlier materials
 
